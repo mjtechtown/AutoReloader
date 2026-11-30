@@ -1,9 +1,10 @@
-name: Fix developer name in old releases
+name: Update notes of the latest release
 
 on:
   push:
     paths:
       - '.github/workflows/fix-release-notes.yml'
+      - '.github/release-notes.md'
   workflow_dispatch:
 
 permissions:
@@ -13,18 +14,11 @@ jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
-      - name: Replace "Md Juwel Miah" with "Adnan Juwel" in every release
+      - uses: actions/checkout@v4
+      - name: Copy release-notes.md into the latest release
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
         run: |
-          for tag in $(gh release list -R "$REPO" --limit 200 --json tagName -q '.[].tagName'); do
-            body=$(gh release view "$tag" -R "$REPO" --json body -q .body)
-            if echo "$body" | grep -q "Md Juwel Miah"; then
-              echo "$body" | sed 's/Md Juwel Miah/Adnan Juwel/g' > notes.md
-              gh release edit "$tag" -R "$REPO" --notes-file notes.md
-              echo "Updated $tag"
-            else
-              echo "Skip $tag"
-            fi
-          done
+          tag=$(gh release view --json tagName -q .tagName)
+          gh release edit "$tag" --notes-file .github/release-notes.md
+          echo "Updated $tag"

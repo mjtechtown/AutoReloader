@@ -21,6 +21,13 @@
    - তবুও ইন্সটল না হলে: Play Store → প্রোফাইল ছবি → Play Protect → ⚙️ → "Scan apps with Play Protect" কিছুক্ষণের জন্য বন্ধ করুন, ইন্সটল করুন, তারপর **আবার চালু করুন**
 3. অ্যাপের **Permission** ট্যাবে সব পারমিশন চালু করুন
 
+## How to install (English)
+1. Download **AutoReloader.apk** from the link above
+2. Open the file, allow "Install unknown apps" → Install
+   - If Play Protect warns you, tap **More details → Install anyway**
+   - If it still blocks: Play Store → profile picture → Play Protect → ⚙️ → turn off "Scan apps with Play Protect" for a moment, install, then **turn it back on**
+3. Open the app and turn on all permissions in the **Permission** tab
+
 ## সতর্কতা
 নিজের দায়িত্বে ব্যবহার করুন। কোনো অ্যাপ, ওয়েবসাইট বা প্ল্যাটফর্মের নিয়ম বা Terms and Conditions ভঙ্গ হলে তার দায় ব্যবহারকারীর; ডেভেলপার দায়ী থাকবেন না। শুধু এই পেজের অফিসিয়াল লিংক থেকে ডাউনলোড করুন।
 
