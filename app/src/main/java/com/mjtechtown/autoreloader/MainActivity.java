@@ -1,7 +1,17 @@
 package com.mjtechtown.autoreloader;
 
 import android.Manifest;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.StatusBarManager;
 import android.app.TimePickerDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ComponentName;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Icon;
+import android.view.Window;
+import android.widget.RadioButton;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -50,6 +60,9 @@ public class MainActivity extends BaseActivity {
     private final Button[] schedEndBtn = new Button[Prefs.SCHEDULES];
     private final int[] schedStart = new int[Prefs.SCHEDULES];
     private final int[] schedEnd = new int[Prefs.SCHEDULES];
+    private boolean loadingUi = false;
+    private View[] pages;
+    private LinearLayout[] navItems;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
@@ -87,7 +100,12 @@ public class MainActivity extends BaseActivity {
         layoutLink = findViewById(R.id.layoutLink);
         etUrl = findViewById(R.id.etUrl);
 
-        rgTarget.setOnCheckedChangeListener((g, id) -> updateTargetViews());
+        rgTarget.setOnCheckedChangeListener((g, id) -> {
+            updateTargetViews();
+            if (id == R.id.rbTargetLink && !loadingUi) {
+                showDisclaimer(null, () -> rgTarget.check(R.id.rbTargetApp));
+            }
+        });
         buildScheduleRows();
 
         String[] units = {getString(R.string.unit_sec), getString(R.string.unit_min)};
@@ -99,13 +117,11 @@ public class MainActivity extends BaseActivity {
 
         rgMode.setOnCheckedChangeListener((g, id) -> updateModeViews());
 
-        findViewById(R.id.btnSettings).setOnClickListener(v ->
-                startActivity(new Intent(this, SettingsActivity.class)));
+        setupNav();
+        setupThemePage();
+        setupSettingsPage();
 
-        btnAcc.setOnClickListener(v -> {
-            Toast.makeText(this, R.string.acc_toast, Toast.LENGTH_LONG).show();
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-        });
+        btnAcc.setOnClickListener(v -> showAccessibilityDisclosure());
         btnOverlay.setOnClickListener(v -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -142,6 +158,272 @@ public class MainActivity extends BaseActivity {
             i.removeExtra(EXTRA_AUTOSTART);
             startReloading();
         }
+    }
+
+    // ------------------------------------------------------------ bottom bar
+
+    private void setupNav() {
+        pages = new View[]{findViewById(R.id.pageHome), findViewById(R.id.pageTheme),
+                findViewById(R.id.pagePerm), findViewById(R.id.pageSettings)};
+        navItems = new LinearLayout[]{findViewById(R.id.navHome), findViewById(R.id.navTheme),
+                findViewById(R.id.navPerm), findViewById(R.id.navSettings)};
+        for (int i = 0; i < navItems.length; i++) {
+            final int idx = i;
+            navItems[i].setOnClickListener(v -> selectTab(idx));
+        }
+        selectTab(Prefs.sp(this).getInt("tab", 0));
+    }
+
+    private void selectTab(int idx) {
+        if (idx < 0 || idx >= pages.length) idx = 0;
+        Prefs.sp(this).edit().putInt("tab", idx).apply();
+        Themes.T t = Themes.current(this);
+        for (int i = 0; i < pages.length; i++) {
+            boolean sel = i == idx;
+            pages[i].setVisibility(sel ? View.VISIBLE : View.GONE);
+            ImageView icon = (ImageView) navItems[i].getChildAt(0);
+            TextView label = (TextView) navItems[i].getChildAt(1);
+            icon.setBackground(sel ? Themes.navPill(this) : null);
+            icon.setColorFilter(sel ? t.navSelIcon : t.sub);
+            label.setTextColor(sel ? t.navSelText : t.sub);
+            label.setTypeface(null, sel ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
+        if (idx == 2) refreshPermissionButtons();
+    }
+
+    // ------------------------------------------------------------ theme page
+
+    private void setupThemePage() {
+        RadioGroup rg = findViewById(R.id.rgTheme);
+        int[] names = {R.string.theme_crimson, R.string.theme_blue, R.string.theme_purple,
+                R.string.theme_orange, R.string.theme_mono};
+        String cur = Themes.id(this);
+        for (int i = 0; i < Themes.IDS.length; i++) {
+            RadioButton rb = new RadioButton(this);
+            rb.setId(View.generateViewId());
+            rb.setText(names[i]);
+            rb.setTextSize(16);
+            rb.setPadding(Themes.dp(this, 8), Themes.dp(this, 12), Themes.dp(this, 8), Themes.dp(this, 12));
+            rb.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, Themes.swatch(this, Themes.IDS[i]), null);
+            rb.setTag(Themes.IDS[i]);
+            rg.addView(rb, new RadioGroup.LayoutParams(RadioGroup.LayoutParams.MATCH_PARENT,
+                    RadioGroup.LayoutParams.WRAP_CONTENT));
+            if (Themes.IDS[i].equals(cur)) rb.setChecked(true);
+        }
+        Themes.paint(rg, Themes.current(this));
+        // paint() reads tags; theme ids are not style tags, so re-tint radios
+        for (int i = 0; i < rg.getChildCount(); i++) {
+            RadioButton rb = (RadioButton) rg.getChildAt(i);
+            rb.setButtonTintList(android.content.res.ColorStateList.valueOf(Themes.current(this).accent));
+            rb.setTextColor(Themes.current(this).text);
+        }
+        rg.setOnCheckedChangeListener((group, id) -> {
+            View rb = group.findViewById(id);
+            if (rb == null) return;
+            String chosen = (String) rb.getTag();
+            if (!chosen.equals(Themes.id(this))) {
+                saveSettingsFromUiIfIdle();
+                Themes.setId(this, chosen);
+                recreate();
+            }
+        });
+    }
+
+    private void saveSettingsFromUiIfIdle() {
+        if (!Prefs.running(this)) saveSettingsFromUi(false);
+    }
+
+    // --------------------------------------------------------- settings page
+
+    private void setupSettingsPage() {
+        RadioGroup rg = findViewById(R.id.rgLang);
+        switch (LocaleHelper.lang(this)) {
+            case "en": rg.check(R.id.rbEn); break;
+            case "hi": rg.check(R.id.rbHi); break;
+            case "ur": rg.check(R.id.rbUr); break;
+            default: rg.check(R.id.rbBn); break;
+        }
+        rg.setOnCheckedChangeListener((group, id) -> {
+            String lang = id == R.id.rbEn ? "en" : id == R.id.rbHi ? "hi" : id == R.id.rbUr ? "ur" : "bn";
+            if (!lang.equals(LocaleHelper.lang(this))) {
+                saveSettingsFromUiIfIdle();
+                LocaleHelper.setLang(this, lang);
+                recreate();
+            }
+        });
+
+        findViewById(R.id.btnAddTile).setOnClickListener(v -> addTile());
+
+        findViewById(R.id.socialFacebook).setOnClickListener(v -> openUrl(Links.FACEBOOK));
+        findViewById(R.id.socialYoutube).setOnClickListener(v -> openUrl(Links.YOUTUBE));
+        findViewById(R.id.socialTelegram).setOnClickListener(v -> openUrl(Links.TELEGRAM));
+        findViewById(R.id.btnShare).setOnClickListener(v -> showShareSheet());
+
+        String ver = "1.0";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+        catch (Exception ignored) { }
+        ((TextView) findViewById(R.id.tvVersion)).setText("Auto Reloader • " + getString(R.string.version, ver));
+    }
+
+    private void openUrl(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception e) {
+            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void addTile() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            StatusBarManager sbm = getSystemService(StatusBarManager.class);
+            sbm.requestAddTileService(
+                    new ComponentName(this, ReloadTileService.class),
+                    getString(R.string.tile_label),
+                    Icon.createWithResource(this, R.drawable.ic_notif),
+                    getMainExecutor(),
+                    result -> {
+                        if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED
+                                || result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                            Toast.makeText(this, R.string.add_tile_done, Toast.LENGTH_SHORT).show();
+                        } else if (result != StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED) {
+                            Toast.makeText(this, R.string.add_tile_manual, Toast.LENGTH_LONG).show();
+                        }
+                    });
+        } else {
+            Toast.makeText(this, R.string.add_tile_manual, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    // ------------------------------------------------------------ share sheet
+
+    private void showShareSheet() {
+        Themes.T t = Themes.current(this);
+        Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int p = Themes.dp(this, 20);
+        box.setPadding(p, p, p, Themes.dp(this, 28));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(t.popup | 0xFF000000);
+        float r = Themes.dp(this, 26);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        bg.setStroke(Themes.dp(this, 1), t.cardStroke);
+        box.setBackground(bg);
+
+        TextView title = new TextView(this);
+        title.setText(R.string.share_title);
+        title.setTextSize(18);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setTextColor(t.text);
+        box.addView(title);
+
+        TextView link = new TextView(this);
+        link.setText(Links.DOWNLOAD);
+        link.setTextSize(12.5f);
+        link.setTextColor(t.sub);
+        link.setPadding(0, Themes.dp(this, 4), 0, Themes.dp(this, 14));
+        box.addView(link);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.addView(shareOption(R.drawable.ic_copy, t.accent, R.string.share_copy, t, () -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("Auto Reloader", Links.DOWNLOAD));
+            Toast.makeText(this, R.string.link_copied, Toast.LENGTH_SHORT).show();
+            d.dismiss();
+        }));
+        row.addView(shareOption(R.drawable.ic_chat, 0xFF25D366, R.string.share_whatsapp, t, () -> {
+            shareTo(new String[]{"com.whatsapp", "com.whatsapp.w4b"});
+            d.dismiss();
+        }));
+        row.addView(shareOption(R.drawable.ic_forum, 0xFF0084FF, R.string.share_messenger, t, () -> {
+            shareTo(new String[]{"com.facebook.orca", "com.facebook.mlite"});
+            d.dismiss();
+        }));
+        box.addView(row);
+
+        d.setContentView(box);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(Gravity.BOTTOM);
+        }
+        d.show();
+    }
+
+    private View shareOption(int icon, int color, int label, Themes.T t, Runnable action) {
+        LinearLayout item = new LinearLayout(this);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER_HORIZONTAL);
+        item.setPadding(0, Themes.dp(this, 6), 0, Themes.dp(this, 6));
+        android.util.TypedValue tv = new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, tv, true);
+        item.setBackgroundResource(tv.resourceId);
+
+        ImageView iv = new ImageView(this);
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(color);
+        iv.setBackground(circle);
+        iv.setImageResource(icon);
+        iv.setColorFilter(0xFFFFFFFF);
+        int pad = Themes.dp(this, 14);
+        iv.setPadding(pad, pad, pad, pad);
+        item.addView(iv, new LinearLayout.LayoutParams(Themes.dp(this, 56), Themes.dp(this, 56)));
+
+        TextView tvl = new TextView(this);
+        tvl.setText(label);
+        tvl.setTextColor(t.text);
+        tvl.setTextSize(13);
+        tvl.setPadding(0, Themes.dp(this, 6), 0, 0);
+        item.addView(tvl);
+
+        item.setOnClickListener(v -> action.run());
+        item.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        return item;
+    }
+
+    /** Opens WhatsApp / Messenger with the invite text; falls back to the normal share menu. */
+    private void shareTo(String[] packages) {
+        String text = getString(R.string.share_message, Links.DOWNLOAD);
+        for (String pkg : packages) {
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, text).setPackage(pkg);
+            if (i.resolveActivity(getPackageManager()) != null) {
+                try { startActivity(i); return; } catch (Exception ignored) { }
+            }
+        }
+        Intent any = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+        startActivity(Intent.createChooser(any, getString(R.string.share_app)));
+    }
+
+    // ------------------------------------------------------------ dialogs
+
+    /** Must be accepted every time an app or link is chosen. */
+    private void showDisclaimer(Runnable onAgree, Runnable onCancel) {
+        new AlertDialog.Builder(this, Themes.dialogTheme(this))
+                .setTitle(R.string.disclaimer_title)
+                .setMessage(R.string.disclaimer_text)
+                .setCancelable(false)
+                .setPositiveButton(R.string.disclaimer_agree, (dlg, w) -> { if (onAgree != null) onAgree.run(); })
+                .setNegativeButton(R.string.cancel, (dlg, w) -> { if (onCancel != null) onCancel.run(); })
+                .show();
+    }
+
+    private void showAccessibilityDisclosure() {
+        new AlertDialog.Builder(this, Themes.dialogTheme(this))
+                .setTitle(R.string.acc_disclosure_title)
+                .setMessage(R.string.acc_disclosure_text)
+                .setPositiveButton(R.string.continue_btn, (dlg, w) -> {
+                    Toast.makeText(this, R.string.acc_toast, Toast.LENGTH_LONG).show();
+                    startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     // ------------------------------------------------------------ schedule rows
@@ -247,6 +529,7 @@ public class MainActivity extends BaseActivity {
     // ------------------------------------------------------------ settings
 
     private void loadSettingsIntoUi() {
+        loadingUi = true;
         showSelectedApp();
         rgTarget.check(Prefs.isLink(this) ? R.id.rbTargetLink : R.id.rbTargetApp);
         etUrl.setText(Prefs.url(this));
@@ -268,6 +551,7 @@ public class MainActivity extends BaseActivity {
                 : m == Prefs.METHOD_OPEN ? R.id.rbOpen : R.id.rbRestart);
         cbScreenOff.setChecked(Prefs.screenOffAfter(this));
         updateModeViews();
+        loadingUi = false;
     }
 
     /** @return error message, or null if everything is valid */
@@ -354,11 +638,12 @@ public class MainActivity extends BaseActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PICK && resultCode == RESULT_OK && data != null) {
-            Prefs.sp(this).edit()
-                    .putString("pkg", data.getStringExtra(AppPickerActivity.RESULT_PKG))
-                    .putString("label", data.getStringExtra(AppPickerActivity.RESULT_LABEL))
-                    .apply();
-            showSelectedApp();
+            String pkg = data.getStringExtra(AppPickerActivity.RESULT_PKG);
+            String label = data.getStringExtra(AppPickerActivity.RESULT_LABEL);
+            showDisclaimer(() -> {
+                Prefs.sp(this).edit().putString("pkg", pkg).putString("label", label).apply();
+                showSelectedApp();
+            }, null);
         }
     }
 
@@ -372,10 +657,12 @@ public class MainActivity extends BaseActivity {
         int method = Prefs.method(this);
         if (method == Prefs.METHOD_SWIPE && !acc) {
             Toast.makeText(this, R.string.need_acc_swipe, Toast.LENGTH_LONG).show();
+            selectTab(2);
             return;
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !acc && !canOverlay()) {
             Toast.makeText(this, R.string.need_acc_or_overlay, Toast.LENGTH_LONG).show();
+            selectTab(2);
             return;
         }
         if (Prefs.screenOffAfter(this) && !acc) {
@@ -414,14 +701,14 @@ public class MainActivity extends BaseActivity {
     }
 
     private void refreshPermissionButtons() {
-        setPerm(btnAcc, ReloadAccessibilityService.isEnabled(this), getString(R.string.perm_acc));
-        setPerm(btnOverlay, canOverlay(), getString(R.string.perm_overlay));
-        setPerm(btnBattery, batteryExempt(), getString(R.string.perm_battery));
-        setPerm(btnNotif, notifAllowed(), getString(R.string.perm_notif));
+        setPerm(btnAcc, ReloadAccessibilityService.isEnabled(this));
+        setPerm(btnOverlay, canOverlay());
+        setPerm(btnBattery, batteryExempt());
+        setPerm(btnNotif, notifAllowed());
     }
 
-    private void setPerm(Button b, boolean ok, String label) {
-        b.setText((ok ? "✅  " : "❌  ") + label);
+    private void setPerm(Button b, boolean ok) {
+        b.setText(ok ? R.string.perm_on : R.string.turn_on);
         b.setEnabled(!ok);
         b.setAlpha(ok ? 0.75f : 1f);
     }

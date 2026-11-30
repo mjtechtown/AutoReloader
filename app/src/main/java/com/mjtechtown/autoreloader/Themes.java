@@ -28,7 +28,7 @@ import android.widget.TextView;
  */
 public final class Themes {
 
-    public static final String[] IDS = {"blue", "purple", "orange", "mono"};
+    public static final String[] IDS = {"crimson", "blue", "purple", "orange", "mono"};
 
     public static final class T {
         int[] bg, blobs;
@@ -37,13 +37,15 @@ public final class Themes {
         int btnTop, btnBottom, btnStroke, btnText, ripple;
         int startTop, startBottom, startText, stopTop, stopBottom, stopText;
         int statusBar, navBar, popup, icon, divider;
+        int navBg, navStroke, navPill, navSelIcon, navSelText;
+        int swatch; // shown next to the theme name
         boolean light;
     }
 
     private Themes() {}
 
     public static String id(Context c) {
-        return c.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("theme", "blue");
+        return c.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("theme", "crimson");
     }
 
     public static void setId(Context c, String id) {
@@ -55,6 +57,20 @@ public final class Themes {
     public static T get(String id) {
         T t = new T();
         switch (id) {
+            case "crimson":
+                t.bg = new int[]{0xFF141416, 0xFF17171A, 0xFF1C1B20};
+                t.blobs = new int[]{0x26E8384F, 0x14E8384F, 0x1FB0203A};
+                t.cardTop = 0xFF202126; t.cardBottom = 0xFF1B1C20; t.cardStroke = 0x99C8374E; t.shine = 0x00FFFFFF;
+                t.text = 0xFFF2F2F5; t.sub = 0xFFA9A9B3; t.note = 0xFF9A9AA5; t.warn = 0xFFFF8A9B;
+                t.accent = 0xFFFF4D6D; t.titleAccent = 0xFFFF4D6D;
+                t.btnTop = 0x14FF4D6D; t.btnBottom = 0x0AFF4D6D; t.btnStroke = 0xFFE0485E; t.btnText = 0xFFFF6B81; t.ripple = 0x33FF4D6D;
+                t.startTop = 0xFFF0435E; t.startBottom = 0xFFD72F4A; t.startText = 0xFFFFFFFF;
+                t.stopTop = 0xFF3A3B42; t.stopBottom = 0xFF2C2D33; t.stopText = 0xFFFF6B81;
+                t.statusBar = 0xFF141416; t.navBar = 0xFF111113; t.popup = 0xFA222328; t.icon = 0xFFFF4D6D; t.divider = 0x33FFFFFF;
+                t.navBg = 0xFF111113; t.navStroke = 0x33FFFFFF; t.navPill = 0xFFE8384F; t.navSelIcon = 0xFFFFFFFF; t.navSelText = 0xFFFF4D6D;
+                t.swatch = 0xFFE8384F;
+                t.light = false;
+                break;
             case "purple":
                 t.bg = new int[]{0xFF07020F, 0xFF1B0533, 0xFF3A0A6B};
                 t.blobs = new int[]{0xB39B30FF, 0x80D14BFF, 0x996A1BFF};
@@ -65,6 +81,7 @@ public final class Themes {
                 t.startTop = 0xE6A63CFF; t.startBottom = 0xD96A1BD9; t.startText = 0xFFFFFFFF;
                 t.stopTop = 0xE6FF4F7E; t.stopBottom = 0xD9C2185A; t.stopText = 0xFFFFFFFF;
                 t.statusBar = 0xFF07020F; t.navBar = 0xFF1B0533; t.popup = 0xF22A0A4F; t.icon = 0xFFFFFFFF; t.divider = 0x33D58CFF;
+                t.navBg = 0xF20A0316; t.navStroke = 0x66C36BFF; t.navPill = 0x669B30FF; t.navSelIcon = 0xFFFFFFFF; t.navSelText = 0xFFD58CFF; t.swatch = 0xFF9B30FF;
                 t.light = false;
                 break;
             case "orange":
@@ -77,6 +94,7 @@ public final class Themes {
                 t.startTop = 0xF2FF8A3D; t.startBottom = 0xF2F26A0C; t.startText = 0xFFFFFFFF;
                 t.stopTop = 0xF2EF4444; t.stopBottom = 0xF2C81E1E; t.stopText = 0xFFFFFFFF;
                 t.statusBar = 0xFFFFEBDD; t.navBar = 0xFFFFD9BC; t.popup = 0xFAFFF4EC; t.icon = 0xFFFF7A1A; t.divider = 0x33FF7A1A;
+                t.navBg = 0xF7FFFFFF; t.navStroke = 0x40FF9A4D; t.navPill = 0x33FF7A1A; t.navSelIcon = 0xFFF26A0C; t.navSelText = 0xFFF26A0C; t.swatch = 0xFFFF7A1A;
                 t.light = true;
                 break;
             case "mono":
@@ -89,6 +107,7 @@ public final class Themes {
                 t.startTop = 0xF2FFFFFF; t.startBottom = 0xE6D4D4D4; t.startText = 0xFF000000;
                 t.stopTop = 0xE6595959; t.stopBottom = 0xD9333333; t.stopText = 0xFFFFFFFF;
                 t.statusBar = 0xFF000000; t.navBar = 0xFF000000; t.popup = 0xF2202020; t.icon = 0xFFFFFFFF; t.divider = 0x33FFFFFF;
+                t.navBg = 0xF2000000; t.navStroke = 0x4DFFFFFF; t.navPill = 0x33FFFFFF; t.navSelIcon = 0xFFFFFFFF; t.navSelText = 0xFFFFFFFF; t.swatch = 0xFF8C8C8C;
                 t.light = false;
                 break;
             default: // blue
@@ -101,6 +120,7 @@ public final class Themes {
                 t.startTop = 0xE636E8A4; t.startBottom = 0xD912A36B; t.startText = 0xFFFFFFFF;
                 t.stopTop = 0xE6FF6B86; t.stopBottom = 0xD9D11E3C; t.stopText = 0xFFFFFFFF;
                 t.statusBar = 0xFF0A1466; t.navBar = 0xFF2A1A8C; t.popup = 0xF21B2A8C; t.icon = 0xFFFFFFFF; t.divider = 0x26FFFFFF;
+                t.navBg = 0xE60A1466; t.navStroke = 0x4DFFFFFF; t.navPill = 0x40FFFFFF; t.navSelIcon = 0xFFFFFFFF; t.navSelText = 0xFFFFFFFF; t.swatch = 0xFF1A37C8;
                 t.light = false;
                 break;
         }
@@ -135,6 +155,7 @@ public final class Themes {
             case "btn": v.setBackground(button(c, t, 18)); break;
             case "circle": v.setBackground(circle(c, t)); break;
             case "field": v.setBackground(field(c, t)); break;
+            case "nav": v.setBackground(nav(c, t)); break;
             default: break;
         }
 
@@ -166,6 +187,17 @@ public final class Themes {
                 case "note": tv.setTextColor(t.note); break;
                 case "warn": tv.setTextColor(t.warn); break;
                 case "title": styleTitle(tv, t); break;
+                case "accent": tv.setTextColor(t.accent); break;
+                case "navlabel": tv.setTextColor(t.sub); break;
+                case "avatar": {
+                    GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                            new int[]{t.startTop, t.startBottom});
+                    g.setShape(GradientDrawable.OVAL);
+                    g.setStroke(dp(c, 2), t.cardStroke | 0xFF000000);
+                    tv.setBackground(g);
+                    tv.setTextColor(t.startText);
+                    break;
+                }
                 case "start": break; // painted by startStop()
                 default: tv.setTextColor(t.text); break;
             }
@@ -273,6 +305,35 @@ public final class Themes {
                 new int[]{t.cardTop, t.cardBottom});
         g.setCornerRadius(dp(c, 14));
         g.setStroke(dp(c, 1), t.cardStroke);
+        return g;
+    }
+
+    private static Drawable nav(Context c, T t) {
+        GradientDrawable fill = new GradientDrawable();
+        fill.setColor(t.navBg);
+        GradientDrawable line = new GradientDrawable();
+        line.setColor(t.navStroke);
+        LayerDrawable ld = new LayerDrawable(new Drawable[]{fill, line});
+        ld.setLayerGravity(1, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+        ld.setLayerHeight(1, dp(c, 1));
+        return ld;
+    }
+
+    /** Selected tab: colored pill behind the icon. */
+    public static Drawable navPill(Context c) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(current(c).navPill);
+        g.setCornerRadius(dp(c, 16));
+        return g;
+    }
+
+    public static Drawable swatch(Context c, String id) {
+        T t = get(id);
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{t.bg[0], t.swatch});
+        g.setShape(GradientDrawable.OVAL);
+        g.setStroke(dp(c, 2), t.cardStroke | 0xFF000000);
+        g.setSize(dp(c, 26), dp(c, 26));
         return g;
     }
 

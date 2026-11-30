@@ -1,300 +1,816 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="18dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="18dp"
-        android:paddingBottom="24dp">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <!-- Top bar: title + settings gear -->
-        <LinearLayout
+        <ScrollView
+            android:id="@+id/pageHome"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:tag="title"
-                android:text="@string/app_name"
-                android:textColor="#FFFFFF"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <ImageButton
-                android:id="@+id/btnSettings"
-                style="@style/GlassCircle"
-                android:contentDescription="@string/settings_open"
-                android:src="@drawable/ic_settings" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="18dp"
-            android:tag="sub"
-            android:text="@string/subtitle"
-            android:textColor="#B8D4FF"
-            android:textSize="15sp" />
-
-        <!-- 1. App -->
-        <LinearLayout style="@style/Card">
-
-            <TextView style="@style/CardTitle" android:text="@string/sec_app" />
-
-            <RadioGroup
-                android:id="@+id/rgTarget"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/rbTargetApp"
-                    style="@style/GlassRadio"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/target_app" />
-
-                <RadioButton
-                    android:id="@+id/rbTargetLink"
-                    style="@style/GlassRadio"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/target_link" />
-            </RadioGroup>
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="visible">
 
             <LinearLayout
-                android:id="@+id/layoutLink"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="24dp">
 
-                <EditText
-                    android:id="@+id/etUrl"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="title"
+                    android:text="@string/app_name"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="18dp"
+                    android:tag="sub"
+                    android:text="@string/subtitle"
+                    android:textSize="15sp" />
+
+                <!-- 1. App -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/sec_app" />
+
+                    <RadioGroup
+                        android:id="@+id/rgTarget"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbTargetApp"
+                            style="@style/GlassRadio"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:text="@string/target_app" />
+
+                        <RadioButton
+                            android:id="@+id/rbTargetLink"
+                            style="@style/GlassRadio"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:text="@string/target_link" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <EditText
+                            android:id="@+id/etUrl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/hint_url"
+                            android:importantForAutofill="no"
+                            android:inputType="textUri"
+                            android:singleLine="true"
+                            android:textSize="16sp" />
+
+                        <TextView style="@style/GlassNote" android:text="@string/link_note" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutApp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/appIcon"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:contentDescription="@string/sec_app" />
+
+                        <TextView
+                            android:id="@+id/appName"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnPick"
+                        style="@style/GlassButton"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/btn_pick" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 2. Timing -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/sec_timing" />
+
+                    <RadioGroup
+                        android:id="@+id/rgMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@+id/rbFixed"
+                            style="@style/GlassRadio"
+                            android:text="@string/opt_fixed" />
+
+                        <RadioButton
+                            android:id="@+id/rbRandom"
+                            style="@style/GlassRadio"
+                            android:text="@string/opt_random" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutFixed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView style="@style/GlassText" android:text="@string/fixed_prefix" />
+
+                        <EditText
+                            android:id="@+id/etFixed"
+                            style="@style/GlassInput"
+                            android:layout_width="90dp"
+                            android:importantForAutofill="no" />
+
+                        <Spinner android:id="@+id/spFixedUnit" style="@style/GlassSpinner" />
+
+                        <TextView style="@style/GlassText" android:text="@string/fixed_suffix" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutRandom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <EditText
+                            android:id="@+id/etMin"
+                            style="@style/GlassInput"
+                            android:layout_width="76dp"
+                            android:hint="@string/hint_min"
+                            android:importantForAutofill="no" />
+
+                        <TextView
+                            style="@style/GlassText"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:text="@string/range_to" />
+
+                        <EditText
+                            android:id="@+id/etMax"
+                            style="@style/GlassInput"
+                            android:layout_width="76dp"
+                            android:hint="@string/hint_max"
+                            android:importantForAutofill="no" />
+
+                        <Spinner android:id="@+id/spRangeUnit" style="@style/GlassSpinner" />
+                    </LinearLayout>
+
+                    <TextView style="@style/GlassNote" android:text="@string/timing_note" />
+                </LinearLayout>
+
+                <!-- 3. Method -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/sec_method" />
+
+                    <RadioGroup
+                        android:id="@+id/rgMethod"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@+id/rbRestart"
+                            style="@style/GlassRadio"
+                            android:text="@string/m_restart" />
+
+                        <RadioButton
+                            android:id="@+id/rbSwipe"
+                            style="@style/GlassRadio"
+                            android:text="@string/m_swipe" />
+
+                        <RadioButton
+                            android:id="@+id/rbOpen"
+                            style="@style/GlassRadio"
+                            android:text="@string/m_open" />
+                    </RadioGroup>
+
+                    <CheckBox
+                        android:id="@+id/cbScreenOff"
+                        style="@style/GlassRadio"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/cb_screen_off" />
+                </LinearLayout>
+
+                <!-- 4. Schedule -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/sec_schedule" />
+
+                    <LinearLayout
+                        android:id="@+id/scheduleRows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView style="@style/GlassNote" android:text="@string/schedule_note" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnStartStop"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/btn_start"
+                    android:stateListAnimator="@null"
+                    android:tag="start"
+                    android:text="@string/start"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_url"
-                    android:importantForAutofill="no"
-                    android:inputType="textUri"
-                    android:singleLine="true"
-                    android:textSize="16sp" />
-
-                <TextView style="@style/GlassNote" android:text="@string/link_note" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/layoutApp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/appIcon"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:contentDescription="@string/sec_app" />
-
-                <TextView
-                    android:id="@+id/appName"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/glass_card"
+                    android:lineSpacingExtra="3dp"
+                    android:tag="card"
+                    android:padding="18dp"
                     android:textColor="#FFFFFF"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
+
             </LinearLayout>
+        </ScrollView>
 
-            <Button
-                android:id="@+id/btnPick"
-                style="@style/GlassButton"
-                android:layout_marginTop="14dp"
-                android:text="@string/btn_pick" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 2. Timing -->
-        <LinearLayout style="@style/Card">
-
-            <TextView style="@style/CardTitle" android:text="@string/sec_timing" />
-
-            <RadioGroup
-                android:id="@+id/rgMode"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <RadioButton
-                    android:id="@+id/rbFixed"
-                    style="@style/GlassRadio"
-                    android:text="@string/opt_fixed" />
-
-                <RadioButton
-                    android:id="@+id/rbRandom"
-                    style="@style/GlassRadio"
-                    android:text="@string/opt_random" />
-            </RadioGroup>
+        <ScrollView
+            android:id="@+id/pageTheme"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
 
             <LinearLayout
-                android:id="@+id/layoutFixed"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView style="@style/GlassText" android:text="@string/fixed_prefix" />
-
-                <EditText
-                    android:id="@+id/etFixed"
-                    style="@style/GlassInput"
-                    android:layout_width="90dp"
-                    android:importantForAutofill="no" />
-
-                <Spinner android:id="@+id/spFixedUnit" style="@style/GlassSpinner" />
-
-                <TextView style="@style/GlassText" android:text="@string/fixed_suffix" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/layoutRandom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <EditText
-                    android:id="@+id/etMin"
-                    style="@style/GlassInput"
-                    android:layout_width="76dp"
-                    android:hint="@string/hint_min"
-                    android:importantForAutofill="no" />
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="24dp">
 
                 <TextView
-                    style="@style/GlassText"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:text="@string/range_to" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="title"
+                    android:text="@string/nav_theme"
+                    android:textSize="30sp"
+                    android:layout_marginBottom="16dp"
+                    android:textStyle="bold" />
 
-                <EditText
-                    android:id="@+id/etMax"
-                    style="@style/GlassInput"
-                    android:layout_width="76dp"
-                    android:hint="@string/hint_max"
-                    android:importantForAutofill="no" />
+                <LinearLayout style="@style/Card">
 
-                <Spinner android:id="@+id/spRangeUnit" style="@style/GlassSpinner" />
+                    <TextView style="@style/CardTitle" android:text="@string/theme" />
+
+                    <RadioGroup
+                        android:id="@+id/rgTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView style="@style/GlassNote" android:text="@string/theme_note" />
+                </LinearLayout>
+
             </LinearLayout>
+        </ScrollView>
 
-            <TextView style="@style/GlassNote" android:text="@string/timing_note" />
-        </LinearLayout>
-
-        <!-- 3. Method -->
-        <LinearLayout style="@style/Card">
-
-            <TextView style="@style/CardTitle" android:text="@string/sec_method" />
-
-            <RadioGroup
-                android:id="@+id/rgMethod"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <RadioButton
-                    android:id="@+id/rbRestart"
-                    style="@style/GlassRadio"
-                    android:text="@string/m_restart" />
-
-                <RadioButton
-                    android:id="@+id/rbSwipe"
-                    style="@style/GlassRadio"
-                    android:text="@string/m_swipe" />
-
-                <RadioButton
-                    android:id="@+id/rbOpen"
-                    style="@style/GlassRadio"
-                    android:text="@string/m_open" />
-            </RadioGroup>
-
-            <CheckBox
-                android:id="@+id/cbScreenOff"
-                style="@style/GlassRadio"
-                android:layout_marginTop="6dp"
-                android:text="@string/cb_screen_off" />
-        </LinearLayout>
-
-        <!-- 4. Schedule -->
-        <LinearLayout style="@style/Card">
-
-            <TextView style="@style/CardTitle" android:text="@string/sec_schedule" />
+        <ScrollView
+            android:id="@+id/pagePerm"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
 
             <LinearLayout
-                android:id="@+id/scheduleRows"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="24dp">
 
-            <TextView style="@style/GlassNote" android:text="@string/schedule_note" />
-        </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="title"
+                    android:text="@string/nav_perm"
+                    android:textSize="30sp"
+                    android:layout_marginBottom="16dp"
+                    android:textStyle="bold" />
 
-        <!-- 5. Permissions -->
-        <LinearLayout style="@style/Card">
+                <LinearLayout style="@style/Card" android:gravity="center_vertical" android:orientation="horizontal">
 
-            <TextView style="@style/CardTitle" android:text="@string/sec_perm" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-            <Button android:id="@+id/btnAcc" style="@style/PermButton" />
-            <Button android:id="@+id/btnOverlay" style="@style/PermButton" />
-            <Button android:id="@+id/btnBattery" style="@style/PermButton" />
-            <Button android:id="@+id/btnNotif" style="@style/PermButton" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_acc"
+                            android:textSize="16.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView style="@style/GlassNote" android:layout_marginTop="3dp" android:text="@string/perm_acc_desc" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnAcc"
+                        style="@style/GlassButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:minWidth="96dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Card" android:gravity="center_vertical" android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_overlay"
+                            android:textSize="16.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView style="@style/GlassNote" android:layout_marginTop="3dp" android:text="@string/perm_overlay_desc" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnOverlay"
+                        style="@style/GlassButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:minWidth="96dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Card" android:gravity="center_vertical" android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_battery"
+                            android:textSize="16.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView style="@style/GlassNote" android:layout_marginTop="3dp" android:text="@string/perm_battery_desc" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnBattery"
+                        style="@style/GlassButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:minWidth="96dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Card" android:gravity="center_vertical" android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_notif"
+                            android:textSize="16.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView style="@style/GlassNote" android:layout_marginTop="3dp" android:text="@string/perm_notif_desc" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnNotif"
+                        style="@style/GlassButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:minWidth="96dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/GlassNote"
+                    android:layout_marginTop="4dp"
+                    android:tag="warn"
+                    android:text="@string/perm_warning" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/pageSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="title"
+                    android:text="@string/nav_settings"
+                    android:textSize="30sp"
+                    android:layout_marginBottom="16dp"
+                    android:textStyle="bold" />
+
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/language" />
+
+                    <RadioGroup
+                        android:id="@+id/rgLang"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton android:id="@+id/rbBn" style="@style/GlassRadio" android:text="বাংলা (Bangla)" />
+                        <RadioButton android:id="@+id/rbEn" style="@style/GlassRadio" android:text="English" />
+                        <RadioButton android:id="@+id/rbHi" style="@style/GlassRadio" android:text="हिन्दी (Hindi)" />
+                        <RadioButton android:id="@+id/rbUr" style="@style/GlassRadio" android:text="اردو (Urdu)" />
+                    </RadioGroup>
+
+                    <TextView style="@style/GlassNote" android:text="@string/language_note" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/tile_section" />
+
+                    <Button
+                        android:id="@+id/btnAddTile"
+                        style="@style/GlassButton"
+                        android:text="@string/add_tile" />
+
+                    <TextView style="@style/GlassNote" android:text="@string/tile_note" />
+                </LinearLayout>
+
+                <!-- About -->
+                <LinearLayout style="@style/Card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView style="@style/CardTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/about" />
+
+                        <ImageButton
+                            android:id="@+id/btnShare"
+                            style="@style/GlassCircle"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:contentDescription="@string/share_app"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_share" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/avatar"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:gravity="center"
+                            android:tag="avatar"
+                            android:text="MJ"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Md Juwel Miah"
+                                android:textSize="19sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="sub"
+                                android:text="@string/about_role"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:tag="accent"
+                                android:text="MJ Tech Town"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView style="@style/GlassNote" android:layout_marginTop="14dp" android:text="@string/follow" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/socialFacebook"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:background="@drawable/social_fb"
+                                android:contentDescription="Facebook"
+                                android:padding="12dp"
+                                android:src="@drawable/ic_thumb" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Facebook"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/socialYoutube"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:background="@drawable/social_yt"
+                                android:contentDescription="YouTube"
+                                android:padding="12dp"
+                                android:src="@drawable/ic_play" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="YouTube"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/socialTelegram"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:background="@drawable/social_tg"
+                                android:contentDescription="Telegram"
+                                android:padding="12dp"
+                                android:src="@drawable/ic_send" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Telegram"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvVersion"
+                        style="@style/GlassNote"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </FrameLayout>
+
+    <!-- Bottom bar (does not scroll) -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:orientation="horizontal"
+        android:tag="nav">
+
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="30dp"
+                android:contentDescription="@string/nav_home"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_home" />
 
             <TextView
-                style="@style/GlassNote"
-                android:layout_marginTop="10dp"
-                android:tag="warn"
-                android:text="@string/perm_warning" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="navlabel"
+                android:text="@string/nav_home"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btnStartStop"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/btn_start"
-            android:stateListAnimator="@null"
-            android:tag="start"
-            android:text="@string/start"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="19sp"
-            android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/navTheme"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/glass_card"
-            android:lineSpacingExtra="3dp"
-            android:tag="card"
-            android:padding="18dp"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp" />
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="30dp"
+                android:contentDescription="@string/nav_theme"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_palette" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="navlabel"
+                android:text="@string/nav_theme"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPerm"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="30dp"
+                android:contentDescription="@string/nav_perm"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_shield" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="navlabel"
+                android:text="@string/nav_perm"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="30dp"
+                android:contentDescription="@string/nav_settings"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_settings" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:tag="navlabel"
+                android:text="@string/nav_settings"
+                android:textSize="12sp" />
+        </LinearLayout>
+
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

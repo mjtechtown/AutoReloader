@@ -10,13 +10,31 @@ android {
         applicationId 'com.mjtechtown.autoreloader'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        // GitHub build number -> every build is a newer version
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionCode run
+        versionName "2.0." + run
+    }
+
+    // Fixed release key comes from GitHub Secrets (never stored in the repo).
+    def ksFile = System.getenv('KEYSTORE_FILE')
+    def hasKey = ksFile != null && file(ksFile).exists()
+
+    signingConfigs {
+        if (hasKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig hasKey ? signingConfigs.release : signingConfigs.debug
         }
     }
 

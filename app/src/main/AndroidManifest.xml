@@ -46,10 +46,6 @@
             android:label="@string/pick_app" />
 
         <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".WakeActivity"
             android:excludeFromRecents="true"
             android:exported="false"
