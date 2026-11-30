@@ -5,6 +5,7 @@ on:
     paths-ignore:
       - 'README.md'
       - '.github/workflows/fix-release-notes.yml'
+      - '.github/release-notes.md'
   workflow_dispatch:
 
 permissions:
