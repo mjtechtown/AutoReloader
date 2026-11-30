@@ -102,7 +102,7 @@
     <string name="disclaimer_agree">I agree</string>
     <string name="cancel">Cancel</string>
     <string name="acc_disclosure_title">Why Accessibility is needed</string>
-    <string name="acc_disclosure_text">Auto Reloader uses Accessibility only to:\n• do the pull-down (swipe) refresh in the app you choose\n• turn the screen off again after a reload\n\nIt does not read your screen, typing or messages, and it has no internet permission, so it cannot send any data anywhere.</string>
+    <string name="acc_disclosure_text">Auto Reloader uses Accessibility only to:\n• do the pull-down (swipe) refresh in the app you choose\n• turn the screen off again after a reload\n\nIt does not read your screen, typing or messages. The internet is used only to check GitHub for app updates — none of your data is sent anywhere.</string>
     <string name="continue_btn">Continue</string>
     <string name="perm_on">ON ✓</string>
     <string name="turn_on">Turn ON ›</string>
@@ -110,4 +110,14 @@
     <string name="perm_overlay_desc">Lets the app open your chosen app while the screen is off.</string>
     <string name="perm_battery_desc">Stops the phone from killing the app in the background.</string>
     <string name="perm_notif_desc">Shows the running status and the Stop button.</string>
+    <string name="check_update">Check for update</string>
+    <string name="checking">Checking for update...</string>
+    <string name="up_to_date">You have the latest version</string>
+    <string name="update_failed">Could not update. Check your internet and try again.</string>
+    <string name="update_available_title">New update available</string>
+    <string name="update_available_msg">Version %s is ready to install.</string>
+    <string name="update_now">Update now</string>
+    <string name="later">Later</string>
+    <string name="downloading">Downloading update...</string>
+    <string name="allow_install_toast">Allow \"Install unknown apps\" for Auto Reloader, then come back</string>
 </resources>

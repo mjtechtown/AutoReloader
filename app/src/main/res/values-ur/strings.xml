@@ -101,7 +101,7 @@
     <string name="disclaimer_agree">میں متفق ہوں</string>
     <string name="cancel">منسوخ</string>
     <string name="acc_disclosure_title">Accessibility کیوں ضروری ہے</string>
-    <string name="acc_disclosure_text">Auto Reloader صرف ان کاموں کے لیے Accessibility استعمال کرتا ہے:\n• آپ کی منتخب ایپ میں نیچے کھینچ کر (سوائپ) ریفریش کرنا\n• ری لوڈ کے بعد اسکرین دوبارہ بند کرنا\n\nیہ آپ کی اسکرین، ٹائپ کیا گیا متن یا پیغامات نہیں پڑھتا۔ ایپ میں انٹرنیٹ کی اجازت بھی نہیں، اس لیے یہ کوئی ڈیٹا کہیں نہیں بھیج سکتا۔</string>
+    <string name="acc_disclosure_text">Auto Reloader صرف ان کاموں کے لیے Accessibility استعمال کرتا ہے:\n• آپ کی منتخب ایپ میں نیچے کھینچ کر (سوائپ) ریفریش کرنا\n• ری لوڈ کے بعد اسکرین دوبارہ بند کرنا\n\nیہ آپ کی اسکرین، ٹائپ کیا گیا متن یا پیغامات نہیں پڑھتا۔ انٹرنیٹ صرف GitHub سے ایپ اپ ڈیٹ چیک کرنے کے لیے استعمال ہوتا ہے — آپ کا کوئی ڈیٹا کہیں نہیں بھیجا جاتا۔</string>
     <string name="continue_btn">جاری رکھیں</string>
     <string name="perm_on">آن ✓</string>
     <string name="turn_on">آن کریں ›</string>
@@ -109,4 +109,14 @@
     <string name="perm_overlay_desc">اسکرین بند ہونے پر منتخب ایپ کھولنے دیتا ہے۔</string>
     <string name="perm_battery_desc">فون ایپ کو بیک گراؤنڈ میں بند نہ کرے۔</string>
     <string name="perm_notif_desc">چلنے کی حالت اور بند کرنے کا بٹن دکھاتا ہے۔</string>
+    <string name="check_update">اپ ڈیٹ چیک کریں</string>
+    <string name="checking">اپ ڈیٹ تلاش ہو رہی ہے...</string>
+    <string name="up_to_date">آپ کے پاس تازہ ترین ورژن ہے</string>
+    <string name="update_failed">اپ ڈیٹ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</string>
+    <string name="update_available_title">نئی اپ ڈیٹ آئی ہے</string>
+    <string name="update_available_msg">ورژن %s انسٹال کے لیے تیار ہے۔</string>
+    <string name="update_now">ابھی اپ ڈیٹ کریں</string>
+    <string name="later">بعد میں</string>
+    <string name="downloading">اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے...</string>
+    <string name="allow_install_toast">Auto Reloader کے لیے \"Install unknown apps\" آن کر کے واپس آئیں</string>
 </resources>

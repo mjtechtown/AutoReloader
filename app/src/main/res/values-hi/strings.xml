@@ -101,7 +101,7 @@
     <string name="disclaimer_agree">मैं सहमत हूँ</string>
     <string name="cancel">रद्द करें</string>
     <string name="acc_disclosure_title">Accessibility क्यों चाहिए</string>
-    <string name="acc_disclosure_text">Auto Reloader Accessibility का इस्तेमाल सिर्फ़ इनके लिए करता है:\n• आपके चुने गए ऐप में नीचे खींचकर (स्वाइप) रिफ्रेश करना\n• रीलोड के बाद स्क्रीन फिर से बंद करना\n\nयह आपकी स्क्रीन, टाइप किया गया टेक्स्ट या मैसेज नहीं पढ़ता। ऐप में इंटरनेट अनुमति भी नहीं है, इसलिए यह कोई डेटा कहीं नहीं भेज सकता।</string>
+    <string name="acc_disclosure_text">Auto Reloader Accessibility का इस्तेमाल सिर्फ़ इनके लिए करता है:\n• आपके चुने गए ऐप में नीचे खींचकर (स्वाइप) रिफ्रेश करना\n• रीलोड के बाद स्क्रीन फिर से बंद करना\n\nयह आपकी स्क्रीन, टाइप किया गया टेक्स्ट या मैसेज नहीं पढ़ता। इंटरनेट सिर्फ़ GitHub से ऐप अपडेट चेक करने के लिए इस्तेमाल होता है — आपका कोई डेटा कहीं नहीं भेजा जाता।</string>
     <string name="continue_btn">आगे बढ़ें</string>
     <string name="perm_on">चालू ✓</string>
     <string name="turn_on">चालू करें ›</string>
@@ -109,4 +109,14 @@
     <string name="perm_overlay_desc">स्क्रीन बंद होने पर चुना गया ऐप खोलने देता है।</string>
     <string name="perm_battery_desc">फ़ोन ऐप को बैकग्राउंड में बंद न करे।</string>
     <string name="perm_notif_desc">चलने की स्थिति और बंद करने का बटन दिखाता है।</string>
+    <string name="check_update">अपडेट चेक करें</string>
+    <string name="checking">अपडेट खोजा जा रहा है...</string>
+    <string name="up_to_date">आपके पास नया वर्ज़न ही है</string>
+    <string name="update_failed">अपडेट नहीं हो सका। इंटरनेट चेक करके फिर कोशिश करें।</string>
+    <string name="update_available_title">नया अपडेट आया है</string>
+    <string name="update_available_msg">वर्ज़न %s इंस्टॉल के लिए तैयार है।</string>
+    <string name="update_now">अभी अपडेट करें</string>
+    <string name="later">बाद में</string>
+    <string name="downloading">अपडेट डाउनलोड हो रहा है...</string>
+    <string name="allow_install_toast">Auto Reloader के लिए \"Install unknown apps\" चालू करके वापस आएँ</string>
 </resources>

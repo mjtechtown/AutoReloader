@@ -101,7 +101,7 @@
     <string name="disclaimer_agree">আমি রাজি</string>
     <string name="cancel">বাতিল</string>
     <string name="acc_disclosure_title">Accessibility কেন লাগে</string>
-    <string name="acc_disclosure_text">Auto Reloader শুধু এই কাজে Accessibility ব্যবহার করে:\n• আপনার বাছাই করা অ্যাপে নিচে টেনে (Swipe) রিফ্রেশ করা\n• রিলোডের পর স্ক্রিন আবার অফ করা\n\nএটা আপনার স্ক্রিন, টাইপ করা লেখা বা মেসেজ পড়ে না। অ্যাপে ইন্টারনেট পারমিশনও নেই, তাই কোনো ডাটা কোথাও পাঠাতে পারে না।</string>
+    <string name="acc_disclosure_text">Auto Reloader শুধু এই কাজে Accessibility ব্যবহার করে:\n• আপনার বাছাই করা অ্যাপে নিচে টেনে (Swipe) রিফ্রেশ করা\n• রিলোডের পর স্ক্রিন আবার অফ করা\n\nএটা আপনার স্ক্রিন, টাইপ করা লেখা বা মেসেজ পড়ে না। ইন্টারনেট শুধু GitHub থেকে অ্যাপের আপডেট চেক করতে ব্যবহার হয় — আপনার কোনো তথ্য কোথাও পাঠানো হয় না।</string>
     <string name="continue_btn">চালিয়ে যান</string>
     <string name="perm_on">চালু ✓</string>
     <string name="turn_on">চালু করুন ›</string>
@@ -109,4 +109,14 @@
     <string name="perm_overlay_desc">স্ক্রিন অফ থাকলে বাছাই করা অ্যাপ খুলতে দেয়।</string>
     <string name="perm_battery_desc">ফোন যেন ব্যাকগ্রাউন্ডে অ্যাপটা বন্ধ না করে দেয়।</string>
     <string name="perm_notif_desc">চলার অবস্থা আর বন্ধ করার বাটন দেখায়।</string>
+    <string name="check_update">আপডেট চেক করুন</string>
+    <string name="checking">আপডেট খোঁজা হচ্ছে...</string>
+    <string name="up_to_date">আপনার কাছে সর্বশেষ ভার্সনই আছে</string>
+    <string name="update_failed">আপডেট করা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।</string>
+    <string name="update_available_title">নতুন আপডেট এসেছে</string>
+    <string name="update_available_msg">ভার্সন %s ইন্সটলের জন্য তৈরি।</string>
+    <string name="update_now">এখনই আপডেট করুন</string>
+    <string name="later">পরে</string>
+    <string name="downloading">আপডেট ডাউনলোড হচ্ছে...</string>
+    <string name="allow_install_toast">Auto Reloader-এর জন্য \"Install unknown apps\" চালু করে ফিরে আসুন</string>
 </resources>

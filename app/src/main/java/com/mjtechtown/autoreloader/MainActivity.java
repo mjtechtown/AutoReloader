@@ -63,6 +63,7 @@ public class MainActivity extends BaseActivity {
     private boolean loadingUi = false;
     private View[] pages;
     private LinearLayout[] navItems;
+    private Updater updater;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
@@ -146,6 +147,7 @@ public class MainActivity extends BaseActivity {
 
         loadSettingsIntoUi();
         handleAutoStart(getIntent());
+        updater.autoCheck();
     }
 
     private ArrayAdapter<String> makeAdapter(String[] items) {
@@ -258,6 +260,8 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.socialYoutube).setOnClickListener(v -> openUrl(Links.YOUTUBE));
         findViewById(R.id.socialTelegram).setOnClickListener(v -> openUrl(Links.TELEGRAM));
         findViewById(R.id.btnShare).setOnClickListener(v -> showShareSheet());
+        updater = new Updater(this);
+        findViewById(R.id.btnUpdate).setOnClickListener(v -> updater.check(true));
 
         String ver = "1.0";
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
@@ -517,6 +521,7 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         refreshPermissionButtons();
         handler.post(ticker);
+        if (updater != null) updater.onResume();
     }
 
     @Override
