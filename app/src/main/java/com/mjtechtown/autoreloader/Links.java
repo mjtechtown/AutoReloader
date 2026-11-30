@@ -4,7 +4,7 @@ package com.mjtechtown.autoreloader;
 public final class Links {
     private Links() {}
 
-    public static final String DOWNLOAD = "https://github.com/mjrana2355/AutoReloader/releases/latest";
+    public static final String DOWNLOAD = "https://github.com/mjtechtown/AutoReloader/releases/latest";
     public static final String FACEBOOK = "https://www.facebook.com/mjtechtown";
     public static final String YOUTUBE = "https://www.youtube.com/@MJTechTown";
     public static final String TELEGRAM = "https://t.me/+D6ckBja6FNA4MDg9";
