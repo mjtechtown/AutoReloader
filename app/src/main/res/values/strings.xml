@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Reloader</string>
+    <string name="pick_app">অ্যাপ বাছুন</string>
+    <string name="acc_desc">সিলেক্ট করা অ্যাপে Swipe Refresh করা আর রিলোডের পর স্ক্রিন অফ করার জন্য এটা লাগে। Auto Reloader কোনো ডাটা পড়ে না বা কোথাও পাঠায় না।</string>
+</resources>
