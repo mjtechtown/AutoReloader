@@ -3,6 +3,7 @@ package com.mjtechtown.autoreloader;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.Calendar;
 import java.util.Random;
 
 /** All saved settings in one place. */
@@ -66,5 +67,74 @@ public final class Prefs {
             delay = fixedValue(c) * unitMs(fixedUnit(c));
         }
         return Math.max(MIN_DELAY_MS, delay);
+    }
+
+    // ------------------------------------------------------------ target
+
+    public static final String TARGET_APP = "app";
+    public static final String TARGET_LINK = "link";
+
+    public static String target(Context c) { return sp(c).getString("target", TARGET_APP); }
+    public static boolean isLink(Context c) { return TARGET_LINK.equals(target(c)); }
+    public static String url(Context c) { return sp(c).getString("url", ""); }
+
+    /** True when an app (or link) has been chosen. */
+    public static boolean hasTarget(Context c) {
+        return isLink(c) ? url(c).startsWith("http") : pkg(c) != null;
+    }
+
+    // --------------------------------------------------------- schedules
+
+    public static final int SCHEDULES = 3;
+
+    public static boolean schedOn(Context c, int i) { return sp(c).getBoolean("sched" + i + "On", false); }
+    /** Minutes after midnight. Defaults: 12:00 AM - 6:00 AM. */
+    public static int schedStart(Context c, int i) { return sp(c).getInt("sched" + i + "Start", 0); }
+    public static int schedEnd(Context c, int i) { return sp(c).getInt("sched" + i + "End", 6 * 60); }
+
+    public static boolean anySchedule(Context c) {
+        for (int i = 0; i < SCHEDULES; i++) if (schedOn(c, i)) return true;
+        return false;
+    }
+
+    private static int minuteOfDay(long t) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(t);
+        return cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
+    }
+
+    /** Is time t inside an active schedule? (No schedule on = always allowed.) */
+    public static boolean allowedAt(Context c, long t) {
+        if (!anySchedule(c)) return true;
+        int m = minuteOfDay(t);
+        for (int i = 0; i < SCHEDULES; i++) {
+            if (!schedOn(c, i)) continue;
+            int s = schedStart(c, i), e = schedEnd(c, i);
+            if (s < e ? (m >= s && m < e) : (m >= s || m < e)) return true; // e <= s = overnight
+        }
+        return false;
+    }
+
+    /** t itself if allowed, else the start of the next schedule window. */
+    public static long nextAllowed(Context c, long t) {
+        if (allowedAt(c, t)) return t;
+        Calendar mid = Calendar.getInstance();
+        mid.setTimeInMillis(t);
+        mid.set(Calendar.HOUR_OF_DAY, 0);
+        mid.set(Calendar.MINUTE, 0);
+        mid.set(Calendar.SECOND, 0);
+        mid.set(Calendar.MILLISECOND, 0);
+        long best = Long.MAX_VALUE;
+        for (int day = 0; day <= 1; day++) {
+            for (int i = 0; i < SCHEDULES; i++) {
+                if (!schedOn(c, i)) continue;
+                Calendar cs = (Calendar) mid.clone();
+                cs.add(Calendar.DAY_OF_MONTH, day);
+                cs.add(Calendar.MINUTE, schedStart(c, i));
+                long start = cs.getTimeInMillis();
+                if (start > t && start < best) best = start;
+            }
+        }
+        return best == Long.MAX_VALUE ? t : best + 2_000L;
     }
 }

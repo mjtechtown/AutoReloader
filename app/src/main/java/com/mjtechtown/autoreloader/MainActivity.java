@@ -1,6 +1,7 @@
 package com.mjtechtown.autoreloader;
 
 import android.Manifest;
+import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -11,6 +12,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -23,10 +25,14 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.text.DateFormat;
+import java.util.Calendar;
+
 public class MainActivity extends BaseActivity {
 
     private static final int REQ_PICK = 10;
     private static final int REQ_NOTIF = 11;
+    public static final String EXTRA_AUTOSTART = "autostart";
 
     private ImageView appIcon;
     private TextView appName, tvStatus;
@@ -36,6 +42,14 @@ public class MainActivity extends BaseActivity {
     private Spinner spFixedUnit, spRangeUnit;
     private CheckBox cbScreenOff;
     private Button btnAcc, btnOverlay, btnBattery, btnNotif, btnStartStop;
+    private RadioGroup rgTarget;
+    private LinearLayout layoutApp, layoutLink;
+    private EditText etUrl;
+    private final CheckBox[] schedCb = new CheckBox[Prefs.SCHEDULES];
+    private final Button[] schedStartBtn = new Button[Prefs.SCHEDULES];
+    private final Button[] schedEndBtn = new Button[Prefs.SCHEDULES];
+    private final int[] schedStart = new int[Prefs.SCHEDULES];
+    private final int[] schedEnd = new int[Prefs.SCHEDULES];
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
@@ -68,6 +82,13 @@ public class MainActivity extends BaseActivity {
         btnBattery = findViewById(R.id.btnBattery);
         btnNotif = findViewById(R.id.btnNotif);
         btnStartStop = findViewById(R.id.btnStartStop);
+        rgTarget = findViewById(R.id.rgTarget);
+        layoutApp = findViewById(R.id.layoutApp);
+        layoutLink = findViewById(R.id.layoutLink);
+        etUrl = findViewById(R.id.etUrl);
+
+        rgTarget.setOnCheckedChangeListener((g, id) -> updateTargetViews());
+        buildScheduleRows();
 
         String[] units = {getString(R.string.unit_sec), getString(R.string.unit_min)};
         spFixedUnit.setAdapter(makeAdapter(units));
@@ -108,12 +129,105 @@ public class MainActivity extends BaseActivity {
         });
 
         loadSettingsIntoUi();
+        handleAutoStart(getIntent());
     }
 
     private ArrayAdapter<String> makeAdapter(String[] items) {
-        ArrayAdapter<String> a = new ArrayAdapter<>(this, R.layout.spinner_item, items);
-        a.setDropDownViewResource(R.layout.spinner_item);
-        return a;
+        return new ThemedAdapter(this, items);
+    }
+
+    /** The notification-bar switch opens us with this when it could not start by itself. */
+    private void handleAutoStart(Intent i) {
+        if (i != null && i.getBooleanExtra(EXTRA_AUTOSTART, false) && !Prefs.running(this)) {
+            i.removeExtra(EXTRA_AUTOSTART);
+            startReloading();
+        }
+    }
+
+    // ------------------------------------------------------------ schedule rows
+
+    private void buildScheduleRows() {
+        LinearLayout box = findViewById(R.id.scheduleRows);
+        for (int i = 0; i < Prefs.SCHEDULES; i++) {
+            final int idx = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, Themes.dp(this, 4), 0, Themes.dp(this, 4));
+
+            CheckBox cb = new CheckBox(this);
+            cb.setText(getString(R.string.schedule_n, i + 1));
+            cb.setTextSize(15);
+            row.addView(cb, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+            Button bs = timeButton();
+            Button be = timeButton();
+            TextView dash = new TextView(this);
+            dash.setText(" – ");
+            dash.setTextSize(16);
+            row.addView(bs);
+            row.addView(dash);
+            row.addView(be);
+
+            bs.setOnClickListener(v -> pickTime(idx, true));
+            be.setOnClickListener(v -> pickTime(idx, false));
+
+            schedCb[i] = cb;
+            schedStartBtn[i] = bs;
+            schedEndBtn[i] = be;
+            box.addView(row);
+        }
+        Themes.paint(box, Themes.current(this));
+    }
+
+    private Button timeButton() {
+        Button b = new Button(this);
+        b.setTag("btn");
+        b.setAllCaps(false);
+        b.setTextSize(13.5f);
+        b.setStateListAnimator(null);
+        b.setMinWidth(0);
+        b.setMinimumWidth(Themes.dp(this, 92));
+        b.setPadding(Themes.dp(this, 10), 0, Themes.dp(this, 10), 0);
+        b.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, Themes.dp(this, 44)));
+        return b;
+    }
+
+    private void pickTime(int i, boolean start) {
+        int mins = start ? schedStart[i] : schedEnd[i];
+        new TimePickerDialog(this, Themes.dialogTheme(this), (view, h, m) -> {
+            if (start) schedStart[i] = h * 60 + m; else schedEnd[i] = h * 60 + m;
+            schedCb[i].setChecked(true);
+            showScheduleTimes();
+        }, mins / 60, mins % 60, android.text.format.DateFormat.is24HourFormat(this)).show();
+    }
+
+    private String fmtMinutes(int mins) {
+        Calendar c = Calendar.getInstance();
+        c.set(Calendar.HOUR_OF_DAY, mins / 60);
+        c.set(Calendar.MINUTE, mins % 60);
+        return DateFormat.getTimeInstance(DateFormat.SHORT).format(c.getTime());
+    }
+
+    private void showScheduleTimes() {
+        for (int i = 0; i < Prefs.SCHEDULES; i++) {
+            schedStartBtn[i].setText(fmtMinutes(schedStart[i]));
+            schedEndBtn[i].setText(fmtMinutes(schedEnd[i]));
+        }
+    }
+
+    private void updateTargetViews() {
+        boolean link = rgTarget.getCheckedRadioButtonId() == R.id.rbTargetLink;
+        layoutLink.setVisibility(link ? View.VISIBLE : View.GONE);
+        layoutApp.setVisibility(link ? View.GONE : View.VISIBLE);
+    }
+
+    private static String normalizeUrl(String raw) {
+        String u = raw.trim();
+        if (u.isEmpty()) return u;
+        if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://" + u;
+        return u;
     }
 
     @Override
@@ -134,6 +248,15 @@ public class MainActivity extends BaseActivity {
 
     private void loadSettingsIntoUi() {
         showSelectedApp();
+        rgTarget.check(Prefs.isLink(this) ? R.id.rbTargetLink : R.id.rbTargetApp);
+        etUrl.setText(Prefs.url(this));
+        updateTargetViews();
+        for (int i = 0; i < Prefs.SCHEDULES; i++) {
+            schedCb[i].setChecked(Prefs.schedOn(this, i));
+            schedStart[i] = Prefs.schedStart(this, i);
+            schedEnd[i] = Prefs.schedEnd(this, i);
+        }
+        showScheduleTimes();
         rgMode.check(Prefs.MODE_RANDOM.equals(Prefs.mode(this)) ? R.id.rbRandom : R.id.rbFixed);
         etFixed.setText(String.valueOf(Prefs.fixedValue(this)));
         spFixedUnit.setSelection(Prefs.fixedUnit(this));
@@ -157,8 +280,20 @@ public class MainActivity extends BaseActivity {
         int method = checked == R.id.rbSwipe ? Prefs.METHOD_SWIPE
                 : checked == R.id.rbOpen ? Prefs.METHOD_OPEN : Prefs.METHOD_RESTART;
 
+        boolean link = rgTarget.getCheckedRadioButtonId() == R.id.rbTargetLink;
+        String url = normalizeUrl(etUrl.getText().toString());
+
         if (validate) {
-            if (Prefs.pkg(this) == null) return getString(R.string.err_no_app);
+            if (link) {
+                if (url.length() < 12 || !url.contains(".") || url.contains(" ")) return getString(R.string.err_url);
+            } else if (Prefs.pkg(this) == null) {
+                return getString(R.string.err_no_app);
+            }
+            for (int i = 0; i < Prefs.SCHEDULES; i++) {
+                if (schedCb[i].isChecked() && schedStart[i] == schedEnd[i]) {
+                    return getString(R.string.err_sched_same, i + 1);
+                }
+            }
             if (random) {
                 if (min <= 0 || max <= 0) return getString(R.string.err_random_values);
                 if (min >= max) return getString(R.string.err_min_lt_max);
@@ -178,6 +313,13 @@ public class MainActivity extends BaseActivity {
         e.putInt("rangeUnit", Math.max(0, rangeUnit));
         e.putInt("method", method);
         e.putBoolean("screenOffAfter", cbScreenOff.isChecked());
+        e.putString("target", link ? Prefs.TARGET_LINK : Prefs.TARGET_APP);
+        e.putString("url", url);
+        for (int i = 0; i < Prefs.SCHEDULES; i++) {
+            e.putBoolean("sched" + i + "On", schedCb[i].isChecked());
+            e.putInt("sched" + i + "Start", schedStart[i]);
+            e.putInt("sched" + i + "End", schedEnd[i]);
+        }
         e.apply();
         return null;
     }
@@ -295,14 +437,17 @@ public class MainActivity extends BaseActivity {
     private void refreshStatus() {
         boolean running = Prefs.running(this);
         btnStartStop.setText(running ? R.string.stop : R.string.start);
-        btnStartStop.setBackgroundResource(running ? R.drawable.btn_stop : R.drawable.btn_start);
+        Themes.startStop(btnStartStop, running);
 
         StringBuilder sb = new StringBuilder();
         if (running) {
             sb.append(getString(R.string.status_running)).append('\n');
             sb.append(getString(R.string.total_reloads, Prefs.count(this))).append('\n');
             long left = (Prefs.nextAt(this) - System.currentTimeMillis()) / 1000;
-            if (left >= 0) {
+            if (left >= 3600) {
+                sb.append(getString(R.string.next_at, DateFormat.getTimeInstance(DateFormat.SHORT)
+                        .format(new java.util.Date(Prefs.nextAt(this)))));
+            } else if (left >= 0) {
                 sb.append(getString(R.string.next_in, (int) (left / 60), (int) (left % 60)));
             } else {
                 sb.append(getString(R.string.next_now));
@@ -326,11 +471,19 @@ public class MainActivity extends BaseActivity {
         spRangeUnit.setEnabled(editable);
         cbScreenOff.setEnabled(editable);
         findViewById(R.id.btnPick).setEnabled(editable);
+        for (int i = 0; i < rgTarget.getChildCount(); i++) rgTarget.getChildAt(i).setEnabled(editable);
+        etUrl.setEnabled(editable);
+        for (int i = 0; i < Prefs.SCHEDULES; i++) {
+            schedCb[i].setEnabled(editable);
+            schedStartBtn[i].setEnabled(editable);
+            schedEndBtn[i].setEnabled(editable);
+        }
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         refreshStatus();
+        handleAutoStart(intent);
     }
 }

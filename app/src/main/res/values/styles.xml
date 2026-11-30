@@ -12,6 +12,7 @@
     </style>
 
     <style name="Card">
+        <item name="android:tag">card</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
@@ -37,6 +38,7 @@
     </style>
 
     <style name="GlassNote">
+        <item name="android:tag">note</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">6dp</item>
@@ -74,6 +76,7 @@
     </style>
 
     <style name="GlassButton">
+        <item name="android:tag">btn</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:background">@drawable/glass_button</item>
@@ -92,6 +95,7 @@
     </style>
 
     <style name="GlassCircle">
+        <item name="android:tag">circle</item>
         <item name="android:layout_width">52dp</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:background">@drawable/glass_circle</item>

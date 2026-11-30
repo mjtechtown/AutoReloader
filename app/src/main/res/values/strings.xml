@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">Auto Reloader</string>
     <string name="subtitle">Auto reload apps even when the screen is off</string>
-    <string name="sec_app">1. Select app</string>
+    <string name="sec_app">1. Select app or link</string>
     <string name="btn_pick">Choose app</string>
     <string name="no_app">No app selected</string>
     <string name="sec_timing">2. Reload timing</string>
@@ -21,7 +21,7 @@
     <string name="m_swipe">Swipe refresh — open the app and pull down to refresh</string>
     <string name="m_open">Open only — bring the app to the front</string>
     <string name="cb_screen_off">Turn the screen off again after reloading (if it was off)</string>
-    <string name="sec_perm">4. Permissions (one time)</string>
+    <string name="sec_perm">5. Permissions (one time)</string>
     <string name="perm_acc">Accessibility (screen off / swipe)</string>
     <string name="perm_overlay">Display over other apps</string>
     <string name="perm_battery">Battery optimization off</string>
@@ -57,4 +57,27 @@
     <string name="language_note">The app switches to the selected language right away.</string>
     <string name="settings_open">Settings</string>
     <string name="acc_desc">Needed to swipe-refresh the selected app and to turn the screen off after a reload. Auto Reloader does not read or send any data.</string>
+    <string name="target_app">App</string>
+    <string name="target_link">Link (website)</string>
+    <string name="hint_url">https://example.com</string>
+    <string name="link_note">Opens in your default browser. Chrome reloads the same tab each time.</string>
+    <string name="err_url">Enter a valid link, for example https://example.com</string>
+    <string name="sec_schedule">4. Schedule (optional)</string>
+    <string name="schedule_note">Reload only during these times. If none is turned on, it runs all the time. Overnight times like 12:00 AM – 6:00 AM work too.</string>
+    <string name="schedule_n">Schedule %d</string>
+    <string name="err_sched_same">Schedule %d: start and end time cannot be the same</string>
+    <string name="next_at">Next reload at %s</string>
+    <string name="theme">Theme</string>
+    <string name="theme_blue">Liquid Blue</string>
+    <string name="theme_purple">Neon Purple</string>
+    <string name="theme_orange">Sunset Orange</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="tile_label">Auto Reload</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_section">Notification bar switch</string>
+    <string name="add_tile">Add switch to notification bar</string>
+    <string name="add_tile_done">Switch added</string>
+    <string name="add_tile_manual">Pull down the notification bar, tap Edit (✏️) and drag \"Auto Reload\" into the panel</string>
+    <string name="tile_note">Turn auto reload on or off right from the notification bar, without opening the app.</string>
 </resources>

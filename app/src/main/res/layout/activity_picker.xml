@@ -9,6 +9,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
+        android:tag="title"
         android:text="@string/pick_app"
         android:textColor="#FFFFFF"
         android:textSize="26sp"
@@ -19,6 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:background="@drawable/glass_field"
+        android:tag="field"
         android:hint="@string/search_hint"
         android:importantForAutofill="no"
         android:inputType="text"
@@ -42,6 +44,7 @@
         android:layout_height="match_parent"
         android:layout_marginTop="12dp"
         android:background="@drawable/glass_card"
+        android:tag="card"
         android:divider="#26FFFFFF"
         android:dividerHeight="1dp"
         android:padding="6dp" />

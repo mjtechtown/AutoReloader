@@ -11,6 +11,8 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.net.Uri;
+import android.provider.Browser;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -92,9 +94,11 @@ public class ReloadService extends Service {
             Prefs.setCount(this, 0);
             Prefs.setLastError(this, null);
             scheduleNext();
+            ReloadTileService.refresh(this);
         } else if (ACTION_TICK.equals(action)) {
             if (!Prefs.running(this)) { stopEverything(); return START_NOT_STICKY; }
-            runCycle();
+            if (Prefs.allowedAt(this, System.currentTimeMillis())) runCycle();
+            else { scheduleNext(); releaseTickLock(); }
         } else {
             // RESUME (boot / app update) or system restarted the service
             if (Prefs.running(this)) {
@@ -120,19 +124,20 @@ public class ReloadService extends Service {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         final boolean wasScreenOff = !pm.isInteractive();
 
-        if (pkg == null) { finishCycle(getString(R.string.err_no_app)); return; }
+        final boolean link = Prefs.isLink(this);
+        if (!Prefs.hasTarget(this)) { finishCycle(getString(R.string.err_no_app)); return; }
 
         wakeScreen();
 
         long t = 300;
-        if (method == Prefs.METHOD_RESTART) {
+        if (method == Prefs.METHOD_RESTART && !link) {
             handler.postDelayed(this::goHome, t);
             t += HOME_TO_KILL;
             handler.postDelayed(() -> killApp(pkg), t);
             t += KILL_TO_LAUNCH;
         }
 
-        final boolean fresh = method == Prefs.METHOD_RESTART;
+        final boolean fresh = method == Prefs.METHOD_RESTART && !link;
         handler.postDelayed(() -> openTarget(fresh), t);
 
         if (method == Prefs.METHOD_SWIPE) {
@@ -186,6 +191,16 @@ public class ReloadService extends Service {
 
     /** Opens the selected app. fresh = clear its old screens (restart). */
     public static boolean launchTarget(Context c, boolean fresh) {
+        if (Prefs.isLink(c)) {
+            String url = Prefs.url(c);
+            if (!url.startsWith("http")) return false;
+            Intent v = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            v.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            // Same app id = Chrome and most browsers reuse the same tab, so the page reloads
+            v.putExtra(Browser.EXTRA_APPLICATION_ID, c.getPackageName());
+            c.startActivity(v);
+            return true;
+        }
         String pkg = Prefs.pkg(c);
         if (pkg == null) return false;
         Intent li = c.getPackageManager().getLaunchIntentForPackage(pkg);
@@ -232,7 +247,7 @@ public class ReloadService extends Service {
     // ------------------------------------------------------------- schedule
 
     private void scheduleNext() {
-        scheduleAt(System.currentTimeMillis() + Prefs.nextDelayMs(this));
+        scheduleAt(Prefs.nextAllowed(this, System.currentTimeMillis() + Prefs.nextDelayMs(this)));
     }
 
     private void scheduleAt(long at) {
@@ -265,6 +280,7 @@ public class ReloadService extends Service {
         cycleRunning = false;
         releaseScreen();
         releaseTickLock();
+        ReloadTileService.refresh(this);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) stopForeground(STOP_FOREGROUND_REMOVE);
         else stopForeground(true);
         stopSelf();
@@ -301,7 +317,8 @@ public class ReloadService extends Service {
             nm.createNotificationChannel(ch);
         }
 
-        String label = Prefs.appLabel(this) == null ? "-" : Prefs.appLabel(this);
+        String label = Prefs.isLink(this) ? Prefs.url(this)
+                : Prefs.appLabel(this) == null ? "-" : Prefs.appLabel(this);
         long next = Prefs.nextAt(this);
         String nextStr = next > 0
                 ? new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(next))

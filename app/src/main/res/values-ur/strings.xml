@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subtitle">اسکرین بند ہونے پر بھی ایپ آٹو ری لوڈ</string>
-    <string name="sec_app">1. ایپ منتخب کریں</string>
+    <string name="sec_app">1. ایپ یا لنک منتخب کریں</string>
     <string name="btn_pick">ایپ چنیں</string>
     <string name="no_app">کوئی ایپ منتخب نہیں کی گئی</string>
     <string name="sec_timing">2. ری لوڈ ٹائمنگ</string>
@@ -20,7 +20,7 @@
     <string name="m_swipe">سوائپ ریفریش — ایپ کھول کر نیچے کھینچ کر ریفریش</string>
     <string name="m_open">صرف کھولے گا — ایپ کو سامنے لائے گا</string>
     <string name="cb_screen_off">ری لوڈ کے بعد اسکرین دوبارہ بند کر دیں (اگر پہلے بند تھی)</string>
-    <string name="sec_perm">4. اجازتیں (صرف ایک بار)</string>
+    <string name="sec_perm">5. اجازتیں (صرف ایک بار)</string>
     <string name="perm_acc">Accessibility (اسکرین بند / سوائپ)</string>
     <string name="perm_overlay">Display over other apps</string>
     <string name="perm_battery">Battery optimization بند</string>
@@ -56,4 +56,27 @@
     <string name="language_note">زبان منتخب کرتے ہی ایپ اسی زبان میں بدل جائے گی۔</string>
     <string name="settings_open">ترتیبات</string>
     <string name="acc_desc">منتخب ایپ میں سوائپ ریفریش اور ری لوڈ کے بعد اسکرین بند کرنے کے لیے یہ ضروری ہے۔ Auto Reloader کوئی ڈیٹا نہیں پڑھتا اور نہ کہیں بھیجتا ہے۔</string>
+    <string name="target_app">ایپ</string>
+    <string name="target_link">لنک (ویب سائٹ)</string>
+    <string name="hint_url">https://example.com</string>
+    <string name="link_note">ڈیفالٹ براؤزر میں کھلے گا۔ Chrome ہر بار وہی ٹیب ری لوڈ کرتا ہے۔</string>
+    <string name="err_url">درست لنک لکھیں، مثلاً https://example.com</string>
+    <string name="sec_schedule">4. شیڈول (اختیاری)</string>
+    <string name="schedule_note">صرف ان اوقات میں ری لوڈ ہوگا۔ کوئی بھی آن نہ ہو تو ہر وقت چلے گا۔ رات 12 بجے – صبح 6 بجے جیسا رات بھر کا وقت بھی دے سکتے ہیں۔</string>
+    <string name="schedule_n">شیڈول %d</string>
+    <string name="err_sched_same">شیڈول %d: شروع اور ختم کا وقت ایک نہیں ہو سکتا</string>
+    <string name="next_at">اگلا ری لوڈ: %s پر</string>
+    <string name="theme">تھیم</string>
+    <string name="theme_blue">Liquid Blue</string>
+    <string name="theme_purple">Neon Purple</string>
+    <string name="theme_orange">Sunset Orange</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="tile_label">Auto Reload</string>
+    <string name="tile_on">آن</string>
+    <string name="tile_off">بند</string>
+    <string name="tile_section">نوٹیفکیشن بار سوئچ</string>
+    <string name="add_tile">نوٹیفکیشن بار میں سوئچ شامل کریں</string>
+    <string name="add_tile_done">سوئچ شامل ہو گیا</string>
+    <string name="add_tile_manual">نوٹیفکیشن بار نیچے کھینچیں → Edit (✏️) دبائیں → \"Auto Reload\" کھینچ کر پینل میں لائیں</string>
+    <string name="tile_note">ایپ کھولے بغیر نوٹیفکیشن بار سے آٹو ری لوڈ آن/بند کریں۔</string>
 </resources>

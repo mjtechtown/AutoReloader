@@ -31,6 +31,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="14dp"
                 android:layout_weight="1"
+                android:tag="title"
                 android:text="@string/settings"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
@@ -68,6 +69,28 @@
             </RadioGroup>
 
             <TextView style="@style/GlassNote" android:text="@string/language_note" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="@string/theme" />
+
+            <Spinner
+                android:id="@+id/spTheme"
+                style="@style/GlassSpinner"
+                android:layout_width="match_parent" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="@string/tile_section" />
+
+            <Button
+                android:id="@+id/btnAddTile"
+                style="@style/GlassButton"
+                android:text="@string/add_tile" />
+
+            <TextView style="@style/GlassNote" android:text="@string/tile_note" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

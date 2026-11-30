@@ -120,8 +120,12 @@ public class AppPickerActivity extends BaseActivity {
             }
             AppItem it = shown.get(i);
             ((ImageView) v.findViewById(R.id.icon)).setImageDrawable(it.icon);
-            ((TextView) v.findViewById(R.id.name)).setText(it.label);
-            ((TextView) v.findViewById(R.id.pkg)).setText(it.pkg);
+            TextView name = v.findViewById(R.id.name);
+            TextView pkg = v.findViewById(R.id.pkg);
+            name.setText(it.label);
+            pkg.setText(it.pkg);
+            name.setTextColor(Themes.textColor(AppPickerActivity.this));
+            pkg.setTextColor(Themes.subColor(AppPickerActivity.this));
             return v;
         }
     }

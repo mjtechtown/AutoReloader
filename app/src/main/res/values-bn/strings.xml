@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subtitle">স্ক্রিন অফ থাকলেও অ্যাপ অটো রিলোড</string>
-    <string name="sec_app">১. অ্যাপ সিলেক্ট করুন</string>
+    <string name="sec_app">১. অ্যাপ বা লিংক সিলেক্ট করুন</string>
     <string name="btn_pick">অ্যাপ বাছুন</string>
     <string name="no_app">কোনো অ্যাপ সিলেক্ট করা হয়নি</string>
     <string name="sec_timing">২. রিলোড টাইমিং</string>
@@ -20,7 +20,7 @@
     <string name="m_swipe">Swipe Refresh — অ্যাপ খুলে নিচে টেনে রিফ্রেশ</string>
     <string name="m_open">শুধু খুলবে — অ্যাপ সামনে আনবে</string>
     <string name="cb_screen_off">রিলোডের পর স্ক্রিন আবার অফ করে দাও (যদি আগে অফ ছিল)</string>
-    <string name="sec_perm">৪. পারমিশন (একবারই লাগবে)</string>
+    <string name="sec_perm">৫. পারমিশন (একবারই লাগবে)</string>
     <string name="perm_acc">Accessibility (স্ক্রিন অফ / Swipe)</string>
     <string name="perm_overlay">Display over other apps</string>
     <string name="perm_battery">Battery optimization বন্ধ</string>
@@ -56,4 +56,27 @@
     <string name="language_note">ভাষা সিলেক্ট করলেই অ্যাপ সেই ভাষায় বদলে যাবে।</string>
     <string name="settings_open">সেটিংস</string>
     <string name="acc_desc">সিলেক্ট করা অ্যাপে Swipe Refresh করা আর রিলোডের পর স্ক্রিন অফ করার জন্য এটা লাগে। Auto Reloader কোনো ডাটা পড়ে না বা কোথাও পাঠায় না।</string>
+    <string name="target_app">অ্যাপ</string>
+    <string name="target_link">লিংক (ওয়েবসাইট)</string>
+    <string name="hint_url">https://example.com</string>
+    <string name="link_note">ডিফল্ট ব্রাউজারে খুলবে। Chrome প্রতিবার একই ট্যাব রিলোড করে।</string>
+    <string name="err_url">সঠিক লিংক দিন, যেমন https://example.com</string>
+    <string name="sec_schedule">৪. শিডিউল (ঐচ্ছিক)</string>
+    <string name="schedule_note">শুধু এই সময়গুলোর মধ্যে রিলোড হবে। কোনোটা চালু না থাকলে সবসময় চলবে। রাত ১২টা – সকাল ৬টার মতো রাতভর সময়ও দেওয়া যায়।</string>
+    <string name="schedule_n">শিডিউল %d</string>
+    <string name="err_sched_same">শিডিউল %d: শুরু আর শেষের সময় একই হতে পারবে না</string>
+    <string name="next_at">পরের রিলোড: %s-এ</string>
+    <string name="theme">থিম</string>
+    <string name="theme_blue">Liquid Blue</string>
+    <string name="theme_purple">Neon Purple</string>
+    <string name="theme_orange">Sunset Orange</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="tile_label">Auto Reload</string>
+    <string name="tile_on">চালু</string>
+    <string name="tile_off">বন্ধ</string>
+    <string name="tile_section">নোটিফিকেশন বারের সুইচ</string>
+    <string name="add_tile">নোটিফিকেশন বারে সুইচ যোগ করুন</string>
+    <string name="add_tile_done">সুইচ যোগ হয়েছে</string>
+    <string name="add_tile_manual">নোটিফিকেশন বার নিচে টানুন → Edit (✏️) চাপুন → \"Auto Reload\" টেনে প্যানেলে আনুন</string>
+    <string name="tile_note">অ্যাপ না খুলেই নোটিফিকেশন বার থেকে অটো রিলোড চালু/বন্ধ করুন।</string>
 </resources>
