@@ -540,15 +540,6 @@
                             android:layout_marginBottom="0dp"
                             android:text="@string/about" />
 
-                        <ImageButton
-                            android:id="@+id/btnShare"
-                            style="@style/GlassCircle"
-                            android:layout_width="46dp"
-                            android:layout_height="46dp"
-                            android:layout_gravity="end|center_vertical"
-                            android:contentDescription="@string/share_app"
-                            android:padding="12dp"
-                            android:src="@drawable/ic_share" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -674,6 +665,33 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:text="Telegram"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnShare"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:background="@drawable/social_share"
+                                android:contentDescription="@string/share_app"
+                                android:padding="12dp"
+                                android:src="@drawable/ic_share" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Share"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
