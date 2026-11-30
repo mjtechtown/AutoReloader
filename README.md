@@ -23,4 +23,4 @@
 নিজের দায়িত্বে ব্যবহার করুন। কোনো অ্যাপ, ওয়েবসাইট বা প্ল্যাটফর্মের নিয়ম বা Terms and Conditions ভঙ্গ হলে তার দায় ব্যবহারকারীর; ডেভেলপার দায়ী থাকবেন না। শুধু এই পেজের অফিসিয়াল লিংক থেকে ডাউনলোড করুন।
 
 ---
-Developer: **Md Juwel Miah** — [YouTube](https://www.youtube.com/@MJTechTown) · [Facebook](https://www.facebook.com/mjtechtown) · [Telegram](https://t.me/+D6ckBja6FNA4MDg9)
+Developer: **Adnan Juwel** — [YouTube](https://www.youtube.com/@MJTechTown) · [Facebook](https://www.facebook.com/mjtechtown) · [Telegram](https://t.me/+D6ckBja6FNA4MDg9)
