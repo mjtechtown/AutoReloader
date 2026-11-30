@@ -52,5 +52,5 @@ jobs:
           TAG="v2.0.${{ github.run_number }}"
           gh release create "$TAG" AutoReloader.apk \
             --title "Auto Reloader $TAG" \
-            --notes "নিচের **AutoReloader.apk** ডাউনলোড করে ফোনে ইন্সটল করুন। Android 7.0 বা তার পরের ভার্সনে চলবে। Developer: Adnan Juwel (MJ Tech Town)" \
+            --notes-file .github/release-notes.md \
             --latest

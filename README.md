@@ -17,6 +17,8 @@
 ## ইন্সটল
 1. ওপরের লিংক থেকে **AutoReloader.apk** ডাউনলোড করুন
 2. ফাইলটা খুলে "Install unknown apps" অনুমতি দিন → Install
+   - Play Protect সতর্ক করলে **More details → Install anyway** চাপুন
+   - তবুও ইন্সটল না হলে: Play Store → প্রোফাইল ছবি → Play Protect → ⚙️ → "Scan apps with Play Protect" কিছুক্ষণের জন্য বন্ধ করুন, ইন্সটল করুন, তারপর **আবার চালু করুন**
 3. অ্যাপের **Permission** ট্যাবে সব পারমিশন চালু করুন
 
 ## সতর্কতা
