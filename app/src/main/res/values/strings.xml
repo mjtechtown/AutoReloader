@@ -87,8 +87,8 @@
     <string name="theme_crimson">Crimson Dark</string>
     <string name="theme_note">The whole app changes color right away.</string>
     <string name="about">About</string>
-    <string name="about_role">Video Editor</string>
-    <string name="follow">Follow me</string>
+    <string name="about_role">Tech Expert | Video Editor</string>
+    <string name="follow">Connect with me</string>
     <string name="share_app">Share app</string>
     <string name="share_title">Share Auto Reloader</string>
     <string name="share_copy">Copy link</string>
@@ -121,4 +121,6 @@
     <string name="downloading">Downloading update...</string>
     <string name="allow_install_toast">Allow \"Install unknown apps\" for Auto Reloader, then come back</string>
     <string name="theme_light">Classic Light</string>
+    <string name="about_tagline">Creating useful digital experiences with passion.</string>
+    <string name="made_in">Made with ❤️ in Bangladesh</string>
 </resources>

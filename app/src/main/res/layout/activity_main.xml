@@ -580,7 +580,23 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <TextView style="@style/GlassNote" android:layout_marginTop="16dp" android:gravity="center" android:text="@string/follow" />
+                    <TextView
+                        style="@style/GlassNote"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:tag="sub"
+                        android:text="@string/about_tagline"
+                        android:textSize="14sp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        style="@style/CardTitle"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="0dp"
+                        android:gravity="center"
+                        android:text="@string/follow"
+                        android:textSize="15sp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -709,6 +725,12 @@
                         style="@style/GlassNote"
                         android:layout_marginTop="10dp"
                         android:gravity="center" />
+
+                    <TextView
+                        style="@style/GlassNote"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/made_in" />
                 </LinearLayout>
 
             </LinearLayout>

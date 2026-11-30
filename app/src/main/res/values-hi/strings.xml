@@ -86,8 +86,8 @@
     <string name="theme_crimson">Crimson Dark</string>
     <string name="theme_note">चुनते ही पूरे ऐप का रंग बदल जाएगा।</string>
     <string name="about">About</string>
-    <string name="about_role">वीडियो एडिटर</string>
-    <string name="follow">मुझे फ़ॉलो करें</string>
+    <string name="about_role">Tech Expert | Video Editor</string>
+    <string name="follow">Connect with me</string>
     <string name="share_app">ऐप शेयर करें</string>
     <string name="share_title">Auto Reloader शेयर करें</string>
     <string name="share_copy">लिंक कॉपी</string>
@@ -120,4 +120,6 @@
     <string name="downloading">अपडेट डाउनलोड हो रहा है...</string>
     <string name="allow_install_toast">Auto Reloader के लिए \"Install unknown apps\" चालू करके वापस आएँ</string>
     <string name="theme_light">Classic Light</string>
+    <string name="about_tagline">Creating useful digital experiences with passion.</string>
+    <string name="made_in">Made with ❤️ in Bangladesh</string>
 </resources>
