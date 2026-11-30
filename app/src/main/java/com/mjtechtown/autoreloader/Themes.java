@@ -147,6 +147,15 @@ public final class Themes {
     public static void apply(Activity a) {
         T t = current(a);
         a.getWindow().setBackgroundDrawable(background(a, t));
+        applyBars(a);
+        View content = a.findViewById(android.R.id.content);
+        if (content != null) paint(content, t);
+    }
+
+    /** Status + navigation bar colors for the current theme. */
+    @SuppressWarnings("deprecation")
+    public static void applyBars(Activity a) {
+        T t = current(a);
         a.getWindow().setStatusBarColor(t.statusBar);
         a.getWindow().setNavigationBarColor(t.navBar);
         View decor = a.getWindow().getDecorView();
@@ -154,8 +163,6 @@ public final class Themes {
         int lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) lightFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         decor.setSystemUiVisibility(t.light ? (flags | lightFlags) : (flags & ~lightFlags));
-        View content = a.findViewById(android.R.id.content);
-        if (content != null) paint(content, t);
     }
 
     /** Paints one view tree (call again after adding views in code). */

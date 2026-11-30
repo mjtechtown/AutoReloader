@@ -146,6 +146,7 @@ public class MainActivity extends BaseActivity {
         });
 
         loadSettingsIntoUi();
+        if (savedInstanceState == null && !getIntent().getBooleanExtra(EXTRA_AUTOSTART, false)) showSplash();
         handleAutoStart(getIntent());
         updater.autoCheck();
     }
@@ -160,6 +161,53 @@ public class MainActivity extends BaseActivity {
             i.removeExtra(EXTRA_AUTOSTART);
             startReloading();
         }
+    }
+
+    // ------------------------------------------------------------ splash
+
+    /** Blue opening screen: "Auto Reloader" / "By MJ Tech Town", then fades into the app. */
+    @SuppressWarnings("deprecation")
+    private void showSplash() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackground(getDrawable(R.drawable.bg_liquid));
+        box.setClickable(true);
+
+        TextView title = new TextView(this);
+        title.setText(R.string.app_name);
+        title.setTextSize(36);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        box.addView(title);
+
+        TextView by = new TextView(this);
+        by.setText("By MJ Tech Town");
+        by.setTextSize(17);
+        by.setGravity(Gravity.CENTER);
+        by.setPadding(0, Themes.dp(this, 6), 0, 0);
+        box.addView(by);
+
+        addContentView(box, new android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        // addContentView repaints with the app theme; restore tab colors and keep the splash's own colors
+        selectTab(Prefs.sp(this).getInt("tab", 0));
+        box.setBackground(getDrawable(R.drawable.bg_liquid));
+        title.setTextColor(0xFFFFFFFF);
+        by.setTextColor(0xFFCCE0FF);
+        getWindow().setStatusBarColor(0xFF0A1466);
+        getWindow().setNavigationBarColor(0xFF2A1A8C);
+        View decor = getWindow().getDecorView();
+        int lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) lightFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~lightFlags);
+
+        box.animate().alpha(0f).setStartDelay(1200).setDuration(350).withEndAction(() -> {
+            android.view.ViewParent p = box.getParent();
+            if (p instanceof android.view.ViewGroup) ((android.view.ViewGroup) p).removeView(box);
+            Themes.applyBars(this);
+        }).start();
     }
 
     // ------------------------------------------------------------ bottom bar
