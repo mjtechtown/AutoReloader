@@ -48,6 +48,11 @@ public class ReloadService extends Service {
     private PowerManager.WakeLock screenLock;
     private boolean cycleRunning = false;
 
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase));
+    }
+
     /** Called by AlarmReceiver so the CPU stays awake until the service takes over. */
     public static synchronized void acquireTickLock(Context c) {
         if (tickLock == null) {
@@ -115,7 +120,7 @@ public class ReloadService extends Service {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         final boolean wasScreenOff = !pm.isInteractive();
 
-        if (pkg == null) { finishCycle("কোনো অ্যাপ সিলেক্ট করা নেই"); return; }
+        if (pkg == null) { finishCycle(getString(R.string.err_no_app)); return; }
 
         wakeScreen();
 
@@ -135,7 +140,7 @@ public class ReloadService extends Service {
             handler.postDelayed(() -> {
                 ReloadAccessibilityService a = ReloadAccessibilityService.get();
                 if (a == null || !a.swipeDown()) {
-                    Prefs.setLastError(this, "Swipe হয়নি — Accessibility চালু আছে কিনা দেখুন");
+                    Prefs.setLastError(this, getString(R.string.err_swipe));
                 }
             }, t);
         }
@@ -172,10 +177,10 @@ public class ReloadService extends Service {
                                 | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
                 startActivity(w);
             } else if (!launchTarget(this, fresh)) {
-                Prefs.setLastError(this, "অ্যাপটি খোলা যায়নি (আনইনস্টল হয়েছে?)");
+                Prefs.setLastError(this, getString(R.string.err_open_failed));
             }
         } catch (Exception e) {
-            Prefs.setLastError(this, "খোলা যায়নি: " + e.getMessage());
+            Prefs.setLastError(this, getString(R.string.err_open, e.getMessage()));
         }
     }
 
@@ -301,7 +306,7 @@ public class ReloadService extends Service {
         String nextStr = next > 0
                 ? new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(next))
                 : "-";
-        String text = "রিলোড হয়েছে: " + Prefs.count(this) + " বার • পরের রিলোড: " + nextStr;
+        String text = getString(R.string.notif_text, Prefs.count(this), nextStr);
 
         PendingIntent open = PendingIntent.getActivity(this, 2,
                 new Intent(this, MainActivity.class),
@@ -314,12 +319,12 @@ public class ReloadService extends Service {
                 ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this);
         b.setSmallIcon(R.drawable.ic_notif)
-                .setContentTitle("চলছে: " + label)
+                .setContentTitle(getString(R.string.notif_running, label))
                 .setContentText(text)
                 .setContentIntent(open)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .addAction(new Notification.Action.Builder(null, "বন্ধ করুন", stop).build());
+                .addAction(new Notification.Action.Builder(null, getString(R.string.notif_stop), stop).build());
         return b.build();
     }
 }

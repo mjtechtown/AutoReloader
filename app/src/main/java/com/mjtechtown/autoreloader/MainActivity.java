@@ -1,7 +1,6 @@
 package com.mjtechtown.autoreloader;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -24,7 +23,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class MainActivity extends Activity {
+public class MainActivity extends BaseActivity {
 
     private static final int REQ_PICK = 10;
     private static final int REQ_NOTIF = 11;
@@ -70,7 +69,7 @@ public class MainActivity extends Activity {
         btnNotif = findViewById(R.id.btnNotif);
         btnStartStop = findViewById(R.id.btnStartStop);
 
-        String[] units = {"সেকেন্ড", "মিনিট"};
+        String[] units = {getString(R.string.unit_sec), getString(R.string.unit_min)};
         spFixedUnit.setAdapter(makeAdapter(units));
         spRangeUnit.setAdapter(makeAdapter(units));
 
@@ -79,8 +78,11 @@ public class MainActivity extends Activity {
 
         rgMode.setOnCheckedChangeListener((g, id) -> updateModeViews());
 
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
         btnAcc.setOnClickListener(v -> {
-            Toast.makeText(this, "লিস্ট থেকে \"Auto Reloader\" খুঁজে চালু করুন", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.acc_toast, Toast.LENGTH_LONG).show();
             startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
         });
         btnOverlay.setOnClickListener(v -> {
@@ -109,8 +111,8 @@ public class MainActivity extends Activity {
     }
 
     private ArrayAdapter<String> makeAdapter(String[] items) {
-        ArrayAdapter<String> a = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
-        a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        ArrayAdapter<String> a = new ArrayAdapter<>(this, R.layout.spinner_item, items);
+        a.setDropDownViewResource(R.layout.spinner_item);
         return a;
     }
 
@@ -156,14 +158,14 @@ public class MainActivity extends Activity {
                 : checked == R.id.rbOpen ? Prefs.METHOD_OPEN : Prefs.METHOD_RESTART;
 
         if (validate) {
-            if (Prefs.pkg(this) == null) return "আগে একটা অ্যাপ সিলেক্ট করুন";
+            if (Prefs.pkg(this) == null) return getString(R.string.err_no_app);
             if (random) {
-                if (min <= 0 || max <= 0) return "Random-এর দুইটা সময়ই লিখুন (০-এর বেশি)";
-                if (min >= max) return "শুরুর সময় শেষের সময়ের চেয়ে কম হতে হবে";
-                if (min * Prefs.unitMs(rangeUnit) < Prefs.MIN_DELAY_MS) return "সর্বনিম্ন সময় ৫ সেকেন্ড";
+                if (min <= 0 || max <= 0) return getString(R.string.err_random_values);
+                if (min >= max) return getString(R.string.err_min_lt_max);
+                if (min * Prefs.unitMs(rangeUnit) < Prefs.MIN_DELAY_MS) return getString(R.string.err_min5);
             } else {
-                if (fixed <= 0) return "কত পর পর রিলোড হবে লিখুন";
-                if (fixed * Prefs.unitMs(fixedUnit) < Prefs.MIN_DELAY_MS) return "সর্বনিম্ন সময় ৫ সেকেন্ড";
+                if (fixed <= 0) return getString(R.string.err_fixed_value);
+                if (fixed * Prefs.unitMs(fixedUnit) < Prefs.MIN_DELAY_MS) return getString(R.string.err_min5);
             }
         }
 
@@ -194,7 +196,7 @@ public class MainActivity extends Activity {
     private void showSelectedApp() {
         String pkg = Prefs.pkg(this);
         if (pkg == null) {
-            appName.setText("কোনো অ্যাপ সিলেক্ট করা হয়নি");
+            appName.setText(R.string.no_app);
             appIcon.setImageResource(R.drawable.ic_launcher);
             return;
         }
@@ -227,16 +229,15 @@ public class MainActivity extends Activity {
         boolean acc = ReloadAccessibilityService.isEnabled(this);
         int method = Prefs.method(this);
         if (method == Prefs.METHOD_SWIPE && !acc) {
-            Toast.makeText(this, "Swipe Refresh-এর জন্য Accessibility চালু করতে হবে", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.need_acc_swipe, Toast.LENGTH_LONG).show();
             return;
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !acc && !canOverlay()) {
-            Toast.makeText(this, "স্ক্রিন অফ অবস্থায় অ্যাপ খুলতে Accessibility অথবা \"Display over other apps\" চালু করুন",
-                    Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.need_acc_or_overlay, Toast.LENGTH_LONG).show();
             return;
         }
         if (Prefs.screenOffAfter(this) && !acc) {
-            Toast.makeText(this, "নোট: Accessibility চালু না থাকলে স্ক্রিন নিজে থেকে অফ হবে না", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.note_no_acc_screen_off, Toast.LENGTH_LONG).show();
         }
 
         ReloadService.start(this, ReloadService.ACTION_START);
@@ -271,15 +272,16 @@ public class MainActivity extends Activity {
     }
 
     private void refreshPermissionButtons() {
-        setPerm(btnAcc, ReloadAccessibilityService.isEnabled(this), "Accessibility (স্ক্রিন অফ / Swipe)");
-        setPerm(btnOverlay, canOverlay(), "Display over other apps");
-        setPerm(btnBattery, batteryExempt(), "Battery optimization বন্ধ");
-        setPerm(btnNotif, notifAllowed(), "Notification");
+        setPerm(btnAcc, ReloadAccessibilityService.isEnabled(this), getString(R.string.perm_acc));
+        setPerm(btnOverlay, canOverlay(), getString(R.string.perm_overlay));
+        setPerm(btnBattery, batteryExempt(), getString(R.string.perm_battery));
+        setPerm(btnNotif, notifAllowed(), getString(R.string.perm_notif));
     }
 
     private void setPerm(Button b, boolean ok, String label) {
         b.setText((ok ? "✅  " : "❌  ") + label);
         b.setEnabled(!ok);
+        b.setAlpha(ok ? 0.75f : 1f);
     }
 
     @Override
@@ -292,22 +294,21 @@ public class MainActivity extends Activity {
 
     private void refreshStatus() {
         boolean running = Prefs.running(this);
-        btnStartStop.setText(running ? "■  বন্ধ করুন" : "▶  চালু করুন");
+        btnStartStop.setText(running ? R.string.stop : R.string.start);
         btnStartStop.setBackgroundResource(running ? R.drawable.btn_stop : R.drawable.btn_start);
 
         StringBuilder sb = new StringBuilder();
         if (running) {
-            sb.append("অবস্থা: চলছে ✅\n");
-            sb.append("মোট রিলোড: ").append(Prefs.count(this)).append(" বার\n");
+            sb.append(getString(R.string.status_running)).append('\n');
+            sb.append(getString(R.string.total_reloads, Prefs.count(this))).append('\n');
             long left = (Prefs.nextAt(this) - System.currentTimeMillis()) / 1000;
             if (left >= 0) {
-                sb.append("পরের রিলোড: ").append(left / 60).append(" মিনিট ")
-                        .append(left % 60).append(" সেকেন্ড পর");
+                sb.append(getString(R.string.next_in, (int) (left / 60), (int) (left % 60)));
             } else {
-                sb.append("পরের রিলোড: এখন হচ্ছে...");
+                sb.append(getString(R.string.next_now));
             }
         } else {
-            sb.append("অবস্থা: বন্ধ");
+            sb.append(getString(R.string.status_stopped));
         }
         String err = Prefs.lastError(this);
         if (err != null) sb.append("\n⚠ ").append(err);

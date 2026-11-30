@@ -2,6 +2,7 @@ package com.mjtechtown.autoreloader;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,6 +19,11 @@ public class WakeActivity extends Activity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean done = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase));
+    }
 
     @SuppressWarnings("deprecation")
     @Override
@@ -52,10 +58,10 @@ public class WakeActivity extends Activity {
         try {
             boolean fresh = getIntent().getBooleanExtra(EXTRA_FRESH, false);
             if (!ReloadService.launchTarget(this, fresh)) {
-                Prefs.setLastError(this, "অ্যাপটি খোলা যায়নি (আনইনস্টল হয়েছে?)");
+                Prefs.setLastError(this, getString(R.string.err_open_failed));
             }
         } catch (Exception e) {
-            Prefs.setLastError(this, "খোলা যায়নি: " + e.getMessage());
+            Prefs.setLastError(this, getString(R.string.err_open, e.getMessage()));
         }
         finish();
         overridePendingTransition(0, 0);

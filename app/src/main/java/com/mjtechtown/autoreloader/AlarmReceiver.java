@@ -13,7 +13,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         try {
             ReloadService.start(context, ReloadService.ACTION_TICK);
         } catch (Exception e) {
-            Prefs.setLastError(context, "সার্ভিস চালু হয়নি: " + e.getMessage());
+            Prefs.setLastError(context, LocaleHelper.wrap(context).getString(R.string.err_service, e.getMessage()));
         }
     }
 }

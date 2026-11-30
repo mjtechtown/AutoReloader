@@ -2,35 +2,53 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F4F8"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="24dp">
+
+        <!-- Top bar: title + settings gear -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                style="@style/GlassCircle"
+                android:contentDescription="@string/settings_open"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Auto Reloader"
-            android:textColor="#1A237E"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="স্ক্রিন অফ থাকলেও অ্যাপ অটো রিলোড"
-            android:textColor="#5C6BC0"
-            android:textSize="14sp" />
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="18dp"
+            android:text="@string/subtitle"
+            android:textColor="#B8D4FF"
+            android:textSize="15sp" />
 
         <!-- 1. App -->
         <LinearLayout style="@style/Card">
 
-            <TextView style="@style/CardTitle" android:text="১. অ্যাপ সিলেক্ট করুন" />
+            <TextView style="@style/CardTitle" android:text="@string/sec_app" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -40,32 +58,31 @@
 
                 <ImageView
                     android:id="@+id/appIcon"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="app icon" />
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@string/sec_app" />
 
                 <TextView
                     android:id="@+id/appName"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
-                    android:textColor="#212121"
-                    android:textSize="15sp" />
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <Button
                 android:id="@+id/btnPick"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="অ্যাপ বাছুন" />
+                style="@style/GlassButton"
+                android:layout_marginTop="14dp"
+                android:text="@string/btn_pick" />
         </LinearLayout>
 
         <!-- 2. Timing -->
         <LinearLayout style="@style/Card">
 
-            <TextView style="@style/CardTitle" android:text="২. রিলোড টাইমিং" />
+            <TextView style="@style/CardTitle" android:text="@string/sec_timing" />
 
             <RadioGroup
                 android:id="@+id/rgMode"
@@ -74,15 +91,13 @@
 
                 <RadioButton
                     android:id="@+id/rbFixed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="অপশন ১: নির্দিষ্ট সময় পর পর" />
+                    style="@style/GlassRadio"
+                    android:text="@string/opt_fixed" />
 
                 <RadioButton
                     android:id="@+id/rbRandom"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="অপশন ২: সময়ের রেঞ্জের মধ্যে র‍্যান্ডম" />
+                    style="@style/GlassRadio"
+                    android:text="@string/opt_random" />
             </RadioGroup>
 
             <LinearLayout
@@ -93,28 +108,17 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="প্রতি " />
+                <TextView style="@style/GlassText" android:text="@string/fixed_prefix" />
 
                 <EditText
                     android:id="@+id/etFixed"
+                    style="@style/GlassInput"
                     android:layout_width="90dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:inputType="number"
-                    android:maxLength="5" />
+                    android:importantForAutofill="no" />
 
-                <Spinner
-                    android:id="@+id/spFixedUnit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                <Spinner android:id="@+id/spFixedUnit" style="@style/GlassSpinner" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text=" পর পর" />
+                <TextView style="@style/GlassText" android:text="@string/fixed_suffix" />
             </LinearLayout>
 
             <LinearLayout
@@ -128,46 +132,34 @@
 
                 <EditText
                     android:id="@+id/etMin"
-                    android:layout_width="70dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:hint="কম"
-                    android:inputType="number"
-                    android:maxLength="5" />
+                    style="@style/GlassInput"
+                    android:layout_width="76dp"
+                    android:hint="@string/hint_min"
+                    android:importantForAutofill="no" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text=" থেকে " />
+                    style="@style/GlassText"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/range_to" />
 
                 <EditText
                     android:id="@+id/etMax"
-                    android:layout_width="70dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:hint="বেশি"
-                    android:inputType="number"
-                    android:maxLength="5" />
+                    style="@style/GlassInput"
+                    android:layout_width="76dp"
+                    android:hint="@string/hint_max"
+                    android:importantForAutofill="no" />
 
-                <Spinner
-                    android:id="@+id/spRangeUnit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                <Spinner android:id="@+id/spRangeUnit" style="@style/GlassSpinner" />
             </LinearLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="সর্বনিম্ন ৫ সেকেন্ড। পরের সময় গোনা শুরু হয় আগের রিলোড শেষ হওয়ার পর।"
-                android:textColor="#757575"
-                android:textSize="12sp" />
+            <TextView style="@style/GlassNote" android:text="@string/timing_note" />
         </LinearLayout>
 
         <!-- 3. Method -->
         <LinearLayout style="@style/Card">
 
-            <TextView style="@style/CardTitle" android:text="৩. কীভাবে রিলোড হবে" />
+            <TextView style="@style/CardTitle" android:text="@string/sec_method" />
 
             <RadioGroup
                 android:id="@+id/rgMethod"
@@ -176,35 +168,31 @@
 
                 <RadioButton
                     android:id="@+id/rbRestart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="রিস্টার্ট — অ্যাপ বন্ধ করে নতুন করে খুলবে (সাজেস্টেড)" />
+                    style="@style/GlassRadio"
+                    android:text="@string/m_restart" />
 
                 <RadioButton
                     android:id="@+id/rbSwipe"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Swipe Refresh — অ্যাপ খুলে নিচে টেনে রিফ্রেশ" />
+                    style="@style/GlassRadio"
+                    android:text="@string/m_swipe" />
 
                 <RadioButton
                     android:id="@+id/rbOpen"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="শুধু খুলবে — অ্যাপ সামনে আনবে" />
+                    style="@style/GlassRadio"
+                    android:text="@string/m_open" />
             </RadioGroup>
 
             <CheckBox
                 android:id="@+id/cbScreenOff"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/GlassRadio"
                 android:layout_marginTop="6dp"
-                android:text="রিলোডের পর স্ক্রিন আবার অফ করে দাও (যদি আগে অফ ছিল)" />
+                android:text="@string/cb_screen_off" />
         </LinearLayout>
 
         <!-- 4. Permissions -->
         <LinearLayout style="@style/Card">
 
-            <TextView style="@style/CardTitle" android:text="৪. পারমিশন (একবারই লাগবে)" />
+            <TextView style="@style/CardTitle" android:text="@string/sec_perm" />
 
             <Button android:id="@+id/btnAcc" style="@style/PermButton" />
             <Button android:id="@+id/btnOverlay" style="@style/PermButton" />
@@ -212,33 +200,34 @@
             <Button android:id="@+id/btnNotif" style="@style/PermButton" />
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="⚠ ফোনে PIN / Pattern / Fingerprint লক থাকলে স্ক্রিন অফ অবস্থায় অ্যাপ লক স্ক্রিনের পেছনে খুলবে। পুরোপুরি কাজ করাতে Screen lock: None বা Swipe রাখুন।\nXiaomi/Oppo/Vivo/Realme হলে Settings থেকে Autostart চালু আর Battery: No restrictions দিন।"
-                android:textColor="#BF360C"
-                android:textSize="12sp" />
+                style="@style/GlassNote"
+                android:layout_marginTop="10dp"
+                android:text="@string/perm_warning"
+                android:textColor="#FFD3A8" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnStartStop"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="4dp"
             android:background="@drawable/btn_start"
-            android:text="▶  চালু করুন"
+            android:stateListAnimator="@null"
+            android:text="@string/start"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="19sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/card_bg"
-            android:padding="14dp"
-            android:textColor="#212121"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/glass_card"
+            android:lineSpacingExtra="3dp"
+            android:padding="18dp"
+            android:textColor="#FFFFFF"
             android:textSize="15sp" />
     </LinearLayout>
 </ScrollView>

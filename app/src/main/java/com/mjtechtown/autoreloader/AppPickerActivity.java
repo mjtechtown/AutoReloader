@@ -1,6 +1,5 @@
 package com.mjtechtown.autoreloader;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -28,7 +27,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /** Shows every installed app that has an icon in the launcher. */
-public class AppPickerActivity extends Activity {
+public class AppPickerActivity extends BaseActivity {
 
     public static final String RESULT_PKG = "pkg";
     public static final String RESULT_LABEL = "label";
