@@ -530,53 +530,54 @@
                 <!-- About -->
                 <LinearLayout style="@style/Card">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content">
 
-                        <TextView style="@style/CardTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/about" />
+                        <TextView
+                            style="@style/CardTitle"
+                            android:layout_gravity="center"
+                            android:layout_marginBottom="0dp"
+                            android:text="@string/about" />
 
                         <ImageButton
                             android:id="@+id/btnShare"
                             style="@style/GlassCircle"
                             android:layout_width="46dp"
                             android:layout_height="46dp"
+                            android:layout_gravity="end|center_vertical"
                             android:contentDescription="@string/share_app"
                             android:padding="12dp"
                             android:src="@drawable/ic_share" />
-                    </LinearLayout>
+                    </FrameLayout>
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="10dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <TextView
+                        <ImageView
                             android:id="@+id/avatar"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:gravity="center"
-                            android:tag="avatar"
-                            android:text="MJ"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
+                            android:contentDescription="MJ Tech Town"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/about_logo" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="14dp"
-                            android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Md Juwel Miah"
-                                android:textSize="19sp"
+                                android:textSize="20sp"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -585,11 +586,10 @@
                                 android:tag="sub"
                                 android:text="@string/about_role"
                                 android:textSize="15sp" />
-
                         </LinearLayout>
                     </LinearLayout>
 
-                    <TextView style="@style/GlassNote" android:layout_marginTop="14dp" android:text="@string/follow" />
+                    <TextView style="@style/GlassNote" android:layout_marginTop="16dp" android:gravity="center" android:text="@string/follow" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
