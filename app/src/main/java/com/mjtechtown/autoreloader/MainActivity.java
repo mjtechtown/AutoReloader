@@ -197,7 +197,7 @@ public class MainActivity extends BaseActivity {
 
     private void setupThemePage() {
         RadioGroup rg = findViewById(R.id.rgTheme);
-        int[] names = {R.string.theme_crimson, R.string.theme_blue, R.string.theme_purple,
+        int[] names = {R.string.theme_light, R.string.theme_crimson, R.string.theme_blue, R.string.theme_purple,
                 R.string.theme_orange, R.string.theme_mono};
         String cur = Themes.id(this);
         for (int i = 0; i < Themes.IDS.length; i++) {

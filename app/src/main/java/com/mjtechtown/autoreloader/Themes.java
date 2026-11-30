@@ -28,7 +28,7 @@ import android.widget.TextView;
  */
 public final class Themes {
 
-    public static final String[] IDS = {"crimson", "blue", "purple", "orange", "mono"};
+    public static final String[] IDS = {"light", "crimson", "blue", "purple", "orange", "mono"};
 
     public static final class T {
         int[] bg, blobs;
@@ -45,7 +45,7 @@ public final class Themes {
     private Themes() {}
 
     public static String id(Context c) {
-        return c.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("theme", "crimson");
+        return c.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("theme", "light");
     }
 
     public static void setId(Context c, String id) {
@@ -57,6 +57,20 @@ public final class Themes {
     public static T get(String id) {
         T t = new T();
         switch (id) {
+            case "light":
+                t.bg = new int[]{0xFFFFFFFF, 0xFFFAFAFB, 0xFFF3F4F6};
+                t.blobs = new int[]{0x00FFFFFF, 0x00FFFFFF, 0x00FFFFFF};
+                t.cardTop = 0xFFFFFFFF; t.cardBottom = 0xFFFFFFFF; t.cardStroke = 0x1F000000; t.shine = 0x00FFFFFF;
+                t.text = 0xFF1F2328; t.sub = 0xFF6B7280; t.note = 0xFF878D96; t.warn = 0xFFC0392B;
+                t.accent = 0xFF263445; t.titleAccent = 0xFF1F2328;
+                t.btnTop = 0xFFF5F6F8; t.btnBottom = 0xFFEDEFF2; t.btnStroke = 0x29000000; t.btnText = 0xFF263445; t.ripple = 0x1F263445;
+                t.startTop = 0xFF34445A; t.startBottom = 0xFF263445; t.startText = 0xFFFFFFFF;
+                t.stopTop = 0xFFEB4D5F; t.stopBottom = 0xFFCC2F42; t.stopText = 0xFFFFFFFF;
+                t.statusBar = 0xFFFFFFFF; t.navBar = 0xFFF7F8FA; t.popup = 0xFCFFFFFF; t.icon = 0xFF263445; t.divider = 0x14000000;
+                t.navBg = 0xFFF7F8FA; t.navStroke = 0x1F000000; t.navPill = 0xFF263445; t.navSelIcon = 0xFFFF5A5F; t.navSelText = 0xFF263445;
+                t.swatch = 0xFF263445;
+                t.light = true;
+                break;
             case "crimson":
                 t.bg = new int[]{0xFF141416, 0xFF17171A, 0xFF1C1B20};
                 t.blobs = new int[]{0x26E8384F, 0x14E8384F, 0x1FB0203A};
